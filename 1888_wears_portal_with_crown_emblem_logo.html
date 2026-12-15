@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1888 Wears — Get the Imperial Look | Thrift Store &amp; Virtual Try-On</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cinzel"', 'Georgia', 'serif'],
+          },
+          colors: {
+            imperial: {
+              950: '#13072E',
+              900: '#210B54',
+              800: '#35107A',
+              700: '#45159E',
+              100: '#EDE9FE',
+              50: '#F8F6FF',
+            },
+            royal: {
+              400: '#7C3AED',
+              500: '#5B21B6',
+              600: '#4C1D95',
+              700: '#3B0764',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top right, #EDE9FE 0%, #F8F6FF 44%, #FFFFFF 100%);
+      color: #13072E;
+      -webkit-font-smoothing: antialiased;
+    }
+    .purple-gradient {
+      background: linear-gradient(135deg, #581C87 0%, #4C1D95 52%, #2E1065 100%);
+    }
+    .shining-surface {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F8F6FF 100%);
+    }
+    .imperial-card {
+      background: #FFFFFF;
+      border: 1px solid #DDD6FE;
+      box-shadow: 0 14px 34px -12px rgba(59, 7, 100, 0.18);
+    }
+    .shimmer-badge {
+      background: linear-gradient(110deg, #4C1D95 15%, #7E22CE 45%, #3B0764 75%);
+      background-size: 200% 100%;
+      animation: imperialShine 3.2s linear infinite;
+    }
+    @keyframes imperialShine {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulsePurple {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-purple {
+      animation: pulsePurple 1.8s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-royal-600 selection:text-white">
+
+  <!-- Toast Notification Banner (No alert() or confirm()) -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Announcement Strip -->
+  <div class="purple-gradient text-white text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide shadow-sm">
+    <span class="font-extrabold tracking-wider">1888 WEARS</span> &bull; Based in <span class="underline decoration-purple-200 font-semibold">Abeokuta &amp; Lagos</span> &bull; Fast Nationwide Delivery Across Nigeria &bull; WhatsApp: <span class="font-bold">0708 146 3274</span>
+  </div>
+
+  <!-- Main Header & Mode Switcher -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-purple-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-purple-300 flex items-center justify-center shadow-md shadow-purple-500/20 overflow-hidden shrink-0 p-1">
+          <img id="headerBrandLogoImg" alt="1888 Wears Crown Logo" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-imperial-950">1888 Wears</h1>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shimmer-badge text-white shadow-sm">
+              &#10024; Imperial Thrift
+            </span>
+          </div>
+          <p class="text-xs italic font-semibold text-royal-600">&ldquo;Get the imperial look&rdquo;</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Share Store Link + Mode Switcher -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <button type="button" id="headerShareStoreBtn"
+          class="px-3 sm:px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-royal-700 border border-purple-200 text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>Share Store Link</span>
+        </button>
+
+        <!-- Mode Switcher: Customer Shop vs Owner Admin Studio -->
+        <div class="flex items-center gap-1 bg-purple-100/80 p-1 rounded-2xl border border-purple-200">
+          <button type="button" id="modeCustomerBtn"
+            class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 purple-gradient text-white shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Customer Shop</span>
+          </button>
+          <button type="button" id="modeOwnerBtn"
+            class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-imperial-950 hover:text-royal-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            <span>Owner Studio</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: CUSTOMER STOREFRONT                                           -->
+  <!-- ===================================================================== -->
+  <main id="customerStoreView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Store Hero Banner (Bright Purple & Shining White) -->
+    <section class="rounded-3xl purple-gradient text-white p-6 sm:p-8 lg:p-10 mb-8 relative overflow-hidden border border-purple-300/60 shadow-xl shadow-purple-600/20">
+      <div class="relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-royal-700 text-xs font-extrabold mb-4 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>&#10024; 1888 Wears &bull; Abeokuta &amp; Lagos &bull; Nationwide Delivery</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-3 drop-shadow-sm">
+          Get the <span class="text-purple-100 underline decoration-white/60">Imperial Look</span> for Less.
+        </h2>
+        <p class="text-sm sm:text-base text-purple-50 leading-relaxed mb-6">
+          Handpicked Grade-A thrift shoes, sneakers, belts, t-shirts, jeans, chinos trousers, parking shirts &amp; tops. Flip through <strong class="text-white">Multiple Angles &amp; Worn On-Model Previews</strong> for every SKU, then tap to order on WhatsApp.
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+          <span class="px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 text-white">&#10003; Unique SKU Tracking</span>
+          <span class="px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 text-white">&#10003; Multi-Angle + Worn Looks</span>
+          <span class="px-3 py-1.5 rounded-xl bg-white text-royal-700 font-bold shadow-sm">&#128172; WhatsApp: 0708 146 3274</span>
+        </div>
+      </div>
+
+      <!-- Decorative Luminous White Emblem -->
+      <div class="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 w-56 h-56 rounded-full border-2 border-white/25 items-center justify-center bg-white/5 backdrop-blur-xs">
+        <div class="w-44 h-44 rounded-full bg-white shadow-2xl flex flex-col items-center justify-center text-center p-3 border-4 border-purple-200">
+          <img id="heroBrandLogoImg" alt="1888 Wears Imperial Crest" class="w-28 h-28 object-contain" />
+          <span class="text-[9px] uppercase tracking-[0.2em] text-royal-700 font-extrabold mt-0.5">Get The Imperial Look</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search by SKU/Name, Availability & Category Filter Bar -->
+    <section class="mb-6 space-y-4">
+      <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <!-- Search Input (Supports SKU lookup e.g. 1888-SNK-001) -->
+        <div class="relative flex-1 max-w-lg">
+          <svg class="w-4 h-4 text-royal-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input type="text" id="storeSearchInput" placeholder="Search by SKU (e.g. 1888-SNK-001), sneakers, parking shirts, size..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-purple-200 bg-white text-sm text-imperial-950 shadow-xs focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-purple-200" />
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-imperial-950 hidden sm:inline">Status:</span>
+          <div class="inline-flex rounded-xl bg-purple-100/80 p-1 border border-purple-200">
+            <button type="button" data-status="all" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-royal-700 shadow-xs">All Items</button>
+            <button type="button" data-status="available" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-imperial-950 hover:text-royal-700">Available</button>
+            <button type="button" data-status="sold" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-imperial-950 hover:text-royal-700">Sold</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Horizontal Pills -->
+      <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Storefront Product Grid -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <p id="catalogSummaryText" class="text-xs sm:text-sm font-bold text-imperial-950">Showing all wears</p>
+        <p id="deliveryNoteDisplay" class="text-xs text-royal-700 font-semibold hidden sm:block">Pickup in Abeokuta/Lagos &bull; Waybill Nationwide</p>
+      </div>
+
+      <div id="storeEmptyState" class="hidden imperial-card rounded-3xl p-10 text-center">
+        <p class="font-serif text-2xl font-bold text-imperial-950 mb-2">No wears match your search or SKU</p>
+        <p class="text-sm text-slate-600 mb-4">Try clearing your search or selecting "All Items" to see our current stock.</p>
+        <button type="button" id="clearStoreFiltersBtn" class="px-5 py-2.5 rounded-xl purple-gradient text-white text-xs font-bold shadow-md">
+          Show All Stock
+        </button>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Product cards rendered here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: OWNER STUDIO & NO-CODE ADMIN DASHBOARD                        -->
+  <!-- ===================================================================== -->
+  <main id="ownerStudioView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Beginner-Friendly Guide & Share/Sync Banner -->
+    <div class="rounded-3xl purple-gradient text-white p-5 sm:p-6 mb-8 border border-purple-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-lg shadow-purple-500/20">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-100">1888 Wears Owner Control Panel (No Coding Needed)</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Upload Multi-Angle Photos, Auto-SKUs &amp; Worn Looks</h2>
+        <p class="text-xs sm:text-sm text-purple-50 mt-1.5 max-w-3xl">
+          <strong>Easy Steps:</strong> 1) Upload 1 or multiple angle photos for the item (each listing gets 1 unique SKU automatically). 2) Upload the tag photo &amp; tap <em>Auto-Read Tag</em>. 3) Tap <em>Generate Worn Look</em> so buyers see it worn. 4) Set your &#8358; price &amp; publish!
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" id="studioShareWhatsappBtn" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-extrabold transition shadow-sm">
+          Share Shop on WhatsApp
+        </button>
+        <button type="button" id="exportBackupBtn" class="px-3.5 py-2 rounded-xl bg-white text-royal-700 hover:bg-purple-50 text-xs font-bold transition shadow-sm">
+          Backup Stock (JSON)
+        </button>
+        <label class="px-3.5 py-2 rounded-xl bg-purple-900/50 hover:bg-purple-900/70 text-white border border-white/30 text-xs font-bold cursor-pointer transition">
+          <span>Restore Backup</span>
+          <input type="file" id="importBackupInput" accept="application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Store Settings Card (WhatsApp Number & Delivery Info) -->
+    <section class="imperial-card rounded-3xl p-5 sm:p-6 mb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        <div>
+          <label for="ownerWhatsappInput" class="block text-xs font-bold text-imperial-950 mb-1">
+            Store WhatsApp Number (Pre-set: 0708 146 3274)
+          </label>
+          <input type="text" id="ownerWhatsappInput" value="0708 146 3274" placeholder="0708 146 3274"
+            class="w-full rounded-xl border border-purple-200 bg-purple-50/50 px-3.5 py-2.5 text-sm font-bold text-imperial-950 focus:outline-none focus:border-royal-600" />
+          <p class="text-[11px] text-slate-500 mt-1">Formatted automatically to +234 708 146 3274.</p>
+        </div>
+        <div>
+          <label for="ownerLocationInput" class="block text-xs font-bold text-imperial-950 mb-1">
+            Hubs &amp; Delivery Note
+          </label>
+          <input type="text" id="ownerLocationInput" value="Pickup in Abeokuta & Lagos • Fast Nationwide Delivery across Nigeria"
+            class="w-full rounded-xl border border-purple-200 bg-purple-50/50 px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600" />
+          <p class="text-[11px] text-slate-500 mt-1">Displayed on your storefront and product cards.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-imperial-950 mb-1">
+            Store Logo (1888 Crown Emblem)
+          </label>
+          <div class="flex items-center gap-2">
+            <img id="studioLogoThumb" alt="Current Store Logo" class="w-10 h-10 rounded-xl border border-purple-200 bg-white object-contain p-0.5 shrink-0" />
+            <label class="flex-1 py-2.5 px-3 rounded-xl border border-purple-200 bg-purple-50/60 hover:bg-purple-100 text-royal-700 text-xs font-bold text-center cursor-pointer transition">
+              <span>Replace Logo</span>
+              <input type="file" id="ownerLogoUploadInput" accept="image/*,.png,.jpg,.jpeg,.webp,.svg" class="hidden" />
+            </label>
+            <button type="button" id="resetDefaultLogoBtn" title="Restore 1888 Crown Logo"
+              class="py-2.5 px-2.5 rounded-xl border border-purple-200 bg-white hover:bg-purple-50 text-slate-600 text-xs font-bold">
+              &#8634;
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">1888 Wears crown crest pre-loaded.</p>
+        </div>
+        <div>
+          <button type="button" id="saveStoreSettingsBtn"
+            class="w-full py-2.5 px-5 rounded-xl purple-gradient hover:brightness-105 text-white font-bold text-sm transition shadow-md">
+            Save WhatsApp &amp; Store Info
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Grid: Add / Edit Listing Form (Left) + AI Preview & Inventory Manager (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT 6 COLS: Add / Edit Wear Form -->
+      <section class="lg:col-span-6 imperial-card rounded-3xl p-5 sm:p-7">
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-purple-100">
+          <div>
+            <span id="formModeBadge" class="text-[11px] font-extrabold uppercase tracking-wider text-royal-600">New Listing</span>
+            <h3 id="formHeading" class="font-serif text-2xl font-bold text-imperial-950">Add Thrift Item to 1888 Wears</h3>
+          </div>
+          <button type="button" id="cancelEditBtn" class="hidden text-xs font-bold text-red-600 hover:text-red-700 px-3 py-1.5 rounded-lg bg-red-50">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="listingForm" class="space-y-5">
+          <input type="hidden" id="editingItemId" value="" />
+
+          <!-- Auto-Generated Unique SKU Bar -->
+          <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex-1">
+              <label for="itemSkuInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-royal-700 mb-1">
+                Unique Item SKU (One SKU for all photos of this item)
+              </label>
+              <input type="text" id="itemSkuInput" required
+                class="w-full rounded-xl border border-purple-200 bg-white px-3 py-1.5 text-sm font-extrabold tracking-wider text-royal-700 focus:outline-none focus:border-royal-600" />
+            </div>
+            <button type="button" id="regenerateSkuBtn"
+              class="px-3 py-2 rounded-xl bg-white hover:bg-purple-100 text-royal-700 border border-purple-200 text-xs font-bold shrink-0 transition">
+              New SKU
+            </button>
+          </div>
+
+          <!-- Multi-Photo & Video Upload (Multiple Angles & Videos under 1 SKU) + Tag Photo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- 1. Multiple Angle Product Photos & Videos -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-bold text-imperial-950">1. Photos &amp; Videos (Auto-Enhanced) *</label>
+                <span id="itemPhotoCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-royal-700">0 media</span>
+              </div>
+              <div id="itemDropZone" class="cursor-pointer rounded-2xl border-2 border-dashed border-purple-300 hover:border-royal-600 bg-purple-50/40 p-3 text-center transition relative min-h-[168px] flex flex-col items-center justify-center">
+                <input type="file" id="itemPhotoInput" accept="image/*,video/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif,.heic,.heif,.svg,.mp4,.mov,.webm" multiple class="hidden" />
+                <div id="itemPhotoEmpty" class="space-y-1.5">
+                  <div class="w-10 h-10 mx-auto rounded-xl bg-royal-600/10 text-royal-600 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <p class="text-xs font-bold text-imperial-950">Upload Photos or Videos</p>
+                  <p class="text-[11px] text-slate-500">Auto-removes BG &amp; enhances photos &bull; MP4/MOV/WEBP</p>
+                </div>
+                <div id="itemPhotoPreviewBox" class="hidden w-full">
+                  <img id="itemPhotoPreview" src="" alt="Primary item preview" class="w-full h-28 object-contain rounded-xl bg-white border border-purple-200" />
+                  <video id="itemVideoPreview" class="hidden w-full h-28 object-cover rounded-xl bg-black border border-purple-200" muted loop playsinline autoplay></video>
+                  <span class="inline-block mt-1.5 text-[11px] font-bold text-royal-700 underline">+ Add More Photos or Videos</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-1.5 px-1">
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-royal-700 cursor-pointer">
+                  <input type="checkbox" id="autoEnhanceBgToggle" checked class="rounded border-purple-300 text-royal-600 focus:ring-royal-500" />
+                  <span>Auto-Remove BG &amp; Studio Enhance</span>
+                </label>
+                <span id="enhancingStatusIndicator" class="hidden text-[10px] font-extrabold text-royal-600 animate-pulse">Enhancing...</span>
+              </div>
+              <!-- Thumbnail strip for all uploaded photos & videos of this SKU -->
+              <div id="draftAngleThumbnails" class="hidden flex items-center gap-2 overflow-x-auto pt-2 pb-1"></div>
+            </div>
+
+            <!-- 2. Label / Tag Photo -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-bold text-imperial-950">2. Label / Tag Photo (Optional)</label>
+                <span class="text-[10px] font-bold text-slate-500">Auto-reads size</span>
+              </div>
+              <div id="tagDropZone" class="cursor-pointer rounded-2xl border-2 border-dashed border-purple-300 hover:border-royal-600 bg-purple-50/40 p-3 text-center transition relative min-h-[168px] flex flex-col items-center justify-center">
+                <input type="file" id="tagPhotoInput" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif,.heic,.heif,.svg" class="hidden" />
+                <div id="tagPhotoEmpty" class="space-y-1.5">
+                  <div class="w-10 h-10 mx-auto rounded-xl bg-royal-600/10 text-royal-600 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                    </svg>
+                  </div>
+                  <p class="text-xs font-bold text-imperial-950">Upload Neck / Size Tag</p>
+                  <p class="text-[11px] text-slate-500">AI extracts brand, size &amp; fabric</p>
+                </div>
+                <div id="tagPhotoPreviewBox" class="hidden w-full">
+                  <img id="tagPhotoPreview" src="" alt="Tag preview" class="w-full h-28 object-contain rounded-xl bg-white border border-purple-200" />
+                  <span class="inline-block mt-1.5 text-[11px] font-bold text-royal-700 underline">Replace Tag Photo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Condition Grade & Size (with Automatic US / UK Size Pairing) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="itemConditionSelect" class="block text-xs font-bold text-imperial-950 mb-1">Thrift Condition Grade *</label>
+              <select id="itemConditionSelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600">
+                <option value="Grade A+ (Like New)">Grade A+ (Like New)</option>
+                <option value="Grade A (Clean Thrift)">Grade A (Clean Thrift)</option>
+                <option value="Grade B (Good Wear)">Grade B (Good Wear)</option>
+                <option value="Deadstock / Brand New">Deadstock / Brand New</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="itemSizeInput" class="block text-xs font-bold text-imperial-950">Size (Auto US &amp; UK Match) *</label>
+                <span class="text-[10px] font-bold text-royal-600">EU / US / UK</span>
+              </div>
+              <div class="flex gap-1.5">
+                <input type="text" id="itemSizeInput" required placeholder="e.g., EU 43 (US 10 / UK 9)"
+                  class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600" />
+                <select id="quickSizePresetSelect" title="Quick Pick EU / US / UK Size"
+                  class="w-28 shrink-0 rounded-xl border border-purple-200 bg-purple-50 px-2 py-2.5 text-xs font-bold text-royal-700 focus:outline-none focus:border-royal-600">
+                  <option value="">Size Chart</option>
+                  <optgroup label="Footwear (EU / US / UK)">
+                    <option value="EU 38 (US 6 / UK 5)">EU 38 | US 6 | UK 5</option>
+                    <option value="EU 39 (US 7 / UK 6)">EU 39 | US 7 | UK 6</option>
+                    <option value="EU 40 (US 7.5 / UK 6.5)">EU 40 | US 7.5 | UK 6.5</option>
+                    <option value="EU 41 (US 8.5 / UK 7.5)">EU 41 | US 8.5 | UK 7.5</option>
+                    <option value="EU 42 (US 9 / UK 8)">EU 42 | US 9 | UK 8</option>
+                    <option value="EU 43 (US 10 / UK 9)">EU 43 | US 10 | UK 9</option>
+                    <option value="EU 44 (US 11 / UK 10)">EU 44 | US 11 | UK 10</option>
+                    <option value="EU 45 (US 11.5 / UK 10.5)">EU 45 | US 11.5 | UK 10.5</option>
+                    <option value="EU 46 (US 12.5 / UK 11.5)">EU 46 | US 12.5 | UK 11.5</option>
+                  </optgroup>
+                  <optgroup label="Tops &amp; Shirts (US / UK)">
+                    <option value="S (US S / UK 36)">S | US S | UK 36</option>
+                    <option value="M (US M / UK 38)">M | US M | UK 38</option>
+                    <option value="L (US L / UK 40)">L | US L | UK 40</option>
+                    <option value="XL (US XL / UK 42)">XL | US XL | UK 42</option>
+                    <option value="XXL (US XXL / UK 44)">XXL | US XXL | UK 44</option>
+                  </optgroup>
+                  <optgroup label="Trousers &amp; Jeans (US / UK)">
+                    <option value="W30 (US 30 / UK 30)">W30 | US 30 | UK 30</option>
+                    <option value="W32 (US 32 / UK 32)">W32 | US 32 | UK 32</option>
+                    <option value="W34 (US 34 / UK 34)">W34 | US 34 | UK 34</option>
+                    <option value="W36 (US 36 / UK 36)">W36 | US 36 | UK 36</option>
+                    <option value="W38 (US 38 / UK 38)">W38 | US 38 | UK 38</option>
+                  </optgroup>
+                </select>
+              </div>
+              <p id="sizeConversionHint" class="text-[11px] font-semibold text-royal-600 mt-1">Tip: Type e.g. EU 43 or L and US/UK equivalents pair automatically.</p>
+            </div>
+          </div>
+
+          <!-- AI Smart Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+            <button type="button" id="aiReadTagBtn"
+              class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-purple-100/60 text-imperial-950 border border-purple-200 font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition">
+              <svg class="w-4 h-4 text-royal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span id="aiReadTagBtnText">Auto-Read Tag &amp; Details</span>
+            </button>
+
+            <button type="button" id="aiGenerateWornBtn"
+              class="py-2.5 px-3.5 rounded-xl purple-gradient hover:brightness-105 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+              <span id="aiGenerateWornBtnText">Generate Worn Look Photo</span>
+            </button>
+          </div>
+
+          <!-- Item Name & Category -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="itemTitleInput" class="block text-xs font-bold text-imperial-950 mb-1">Wear Name / Title *</label>
+              <input type="text" id="itemTitleInput" required placeholder="e.g., Vintage Ralph Lauren Parking Shirt"
+                class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600" />
+            </div>
+
+            <div>
+              <label for="itemCategorySelect" class="block text-xs font-bold text-imperial-950 mb-1">Category *</label>
+              <select id="itemCategorySelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600">
+                <option value="Shoes">Shoes</option>
+                <option value="Sneakers">Sneakers</option>
+                <option value="Belts">Belts</option>
+                <option value="T-Shirts">T-Shirts</option>
+                <option value="Jeans">Jeans</option>
+                <option value="Chinos Trousers">Chinos Trousers</option>
+                <option value="Parking Shirts">Parking Shirts</option>
+                <option value="Tops">Tops</option>
+                <option value="Jackets & Hoodies">Jackets &amp; Hoodies</option>
+                <option value="Caps & Accessories">Caps &amp; Accessories</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Condition Grade & Size -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="itemConditionSelect" class="block text-xs font-bold text-imperial-950 mb-1">Thrift Condition Grade *</label>
+              <select id="itemConditionSelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600">
+                <option value="Grade A+ (Like New)">Grade A+ (Like New)</option>
+                <option value="Grade A (Clean Thrift)">Grade A (Clean Thrift)</option>
+                <option value="Grade B (Good Wear)">Grade B (Good Wear)</option>
+                <option value="Deadstock / Brand New">Deadstock / Brand New</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="itemSizeInput" class="block text-xs font-bold text-imperial-950 mb-1">Size *</label>
+              <input type="text" id="itemSizeInput" required placeholder="e.g., EU 43, XL, Waist 34, Adjustable"
+                class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600" />
+            </div>
+          </div>
+
+          <!-- Sell Price (₦) & Availability Status -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="itemPriceInput" class="block text-xs font-bold text-imperial-950 mb-1">Sell Price (&#8358; Naira) *</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-royal-600 text-sm">&#8358;</span>
+                <input type="number" id="itemPriceInput" required min="100" step="50" placeholder="15000"
+                  class="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-purple-200 bg-white text-sm font-bold text-imperial-950 focus:outline-none focus:border-royal-600" />
+              </div>
+            </div>
+
+            <div>
+              <label for="itemStatusSelect" class="block text-xs font-bold text-imperial-950 mb-1">Stock Status</label>
+              <select id="itemStatusSelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-imperial-950 focus:outline-none focus:border-royal-600">
+                <option value="available">Available (Ready to Order)</option>
+                <option value="sold">SOLD OUT</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Model Casting Preference for Worn Look -->
+          <div>
+            <label for="modelStyleSelect" class="block text-xs font-bold text-imperial-950 mb-1">Model Casting for Worn Preview</label>
+            <select id="modelStyleSelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600">
+              <option value="Stylish young Nigerian male model in Lagos/Abeokuta streetwear aesthetic">Male Model (Afro-Urban Streetwear)</option>
+              <option value="Stylish young Nigerian female model in modern Lagos editorial fashion">Female Model (Modern Afro-Chic)</option>
+              <option value="Athletic young Nigerian male model in clean studio lookbook">Male Model (Clean Studio Fit)</option>
+              <option value="Confident young Nigerian female model in clean studio lookbook">Female Model (Clean Studio Fit)</option>
+            </select>
+          </div>
+
+          <!-- Extracted Tag Details -->
+          <div>
+            <label for="itemTagDetailsInput" class="block text-xs font-bold text-imperial-950 mb-1">Tag &amp; Fabric Details (Auto-filled from Tag or Typed)</label>
+            <input type="text" id="itemTagDetailsInput" placeholder="e.g., Brand: Zara Man | 100% Cotton | Made in Turkey"
+              class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm text-imperial-950 focus:outline-none focus:border-royal-600" />
+          </div>
+
+          <!-- Description -->
+          <div>
+            <label for="itemDescInput" class="block text-xs font-bold text-imperial-950 mb-1">Seller Notes / Description</label>
+            <textarea id="itemDescInput" rows="2" placeholder="e.g., Super crisp, zero stains, neat collar, fits true to size. Ready for Abeokuta/Lagos pickup or nationwide waybill."
+              class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2 text-sm text-imperial-950 focus:outline-none focus:border-royal-600 resize-none"></textarea>
+          </div>
+
+          <!-- Publish Button -->
+          <button type="submit" id="publishListingBtn"
+            class="w-full py-3.5 px-6 rounded-2xl purple-gradient text-white font-extrabold text-sm tracking-wide shadow-lg shadow-purple-500/25 hover:brightness-105 active:scale-[0.99] transition">
+            Publish Wear to 1888 Wears Shop
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT 6 COLS: AI Worn Look Preview Stage & Existing Stock Manager -->
+      <section class="lg:col-span-6 space-y-6">
+
+        <!-- AI Virtual Try-On Stage Card -->
+        <div class="imperial-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-royal-600">AI Fitting Room Preview</span>
+              <h3 class="font-serif text-xl font-bold text-imperial-950">How Customers See It Worn</h3>
+            </div>
+            <span id="wornStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-100 text-royal-700">
+              Awaiting Photo
+            </span>
+          </div>
+
+          <!-- Loading Indicator -->
+          <div id="studioLoadingBox" class="hidden py-12 px-4 text-center rounded-2xl purple-gradient text-white mb-4 shadow-inner">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
+            <p id="studioLoadingTitle" class="font-serif text-lg font-bold text-white">Styling your wear on a model...</p>
+            <p id="studioLoadingSub" class="text-xs text-purple-100 mt-1">Keeping exact colors, logos, and thrift details intact</p>
+          </div>
+
+          <!-- Side-by-Side Preview of Original vs Generated Worn Photo -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-purple-200 bg-purple-50/50 p-2.5 flex flex-col">
+              <span class="text-[11px] font-bold text-slate-600 mb-1.5">Primary Enhanced Media</span>
+              <div class="aspect-[3/4] rounded-xl bg-white border border-purple-100 flex items-center justify-center overflow-hidden">
+                <img id="stageOriginalImg" src="" alt="Original item" class="hidden w-full h-full object-contain" />
+                <video id="stageOriginalVideo" class="hidden w-full h-full object-cover" muted loop playsinline autoplay controls></video>
+                <span id="stageOriginalEmpty" class="text-xs text-slate-400 text-center px-3">Upload photo or video on the left</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-royal-500/40 bg-purple-50/50 p-2.5 flex flex-col">
+              <span class="text-[11px] font-bold text-royal-700 mb-1.5">AI Worn Look Photo</span>
+              <div class="aspect-[3/4] rounded-xl bg-white border border-purple-100 flex items-center justify-center overflow-hidden">
+                <img id="stageWornImg" src="" alt="Generated worn photo" class="hidden w-full h-full object-cover" />
+                <span id="stageWornEmpty" class="text-xs text-slate-400 text-center px-3">Click &ldquo;Generate Worn Look Photo&rdquo;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Inventory Manager (Edit / Mark Sold / Share SKU / Delete) -->
+        <div class="imperial-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Live Stock Manager</span>
+              <h3 class="font-serif text-xl font-bold text-imperial-950">Manage SKUs &amp; Stock (<span id="adminStockCount">0</span>)</h3>
+            </div>
+          </div>
+
+          <div id="adminInventoryList" class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+            <!-- Admin rows rendered here -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT DETAIL, MULTI-ANGLE GALLERY & SHARE MODAL                     -->
+  <!-- ===================================================================== -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-imperial-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-purple-200 my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-purple-100 bg-purple-50/70">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-serif font-bold text-base text-imperial-950">1888 Wears</span>
+          <span class="text-xs text-purple-300">&bull;</span>
+          <span id="modalSkuBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold tracking-wider bg-royal-600 text-white">1888-SKU-001</span>
+          <span id="modalCategoryTag" class="text-xs font-bold text-royal-700">Category</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="modalCopyItemLinkBtn"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-purple-100 text-royal-700 border border-purple-200 text-xs font-bold flex items-center gap-1 transition">
+            <span>Share Item Link</span>
+          </button>
+          <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full bg-purple-100 hover:bg-purple-200 text-imperial-950 font-bold flex items-center justify-center">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <!-- Left: Multi-Photo & Video Gallery Viewer -->
+        <div class="space-y-3">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-purple-50 border border-purple-200">
+            <img id="modalMainImg" src="" alt="Product preview" class="w-full h-full object-cover" />
+            <video id="modalMainVideo" class="hidden w-full h-full object-cover bg-black" controls playsinline loop autoplay></video>
+            <span id="modalActivePhotoLabel" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-imperial-950/80 text-white backdrop-blur-xs">
+              Worn Look
+            </span>
+            <div id="modalSoldOverlay" class="hidden absolute inset-0 bg-imperial-950/65 flex items-center justify-center">
+              <span class="px-5 py-2 rounded-full bg-red-600 text-white font-extrabold text-sm tracking-widest uppercase shadow-lg">SOLD OUT</span>
+            </div>
+          </div>
+          <!-- Thumbnails for Worn Look + All Angle Photos + Tag Shot -->
+          <div id="modalGalleryThumbs" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right: Full Details & WhatsApp Order -->
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="modalConditionBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Grade A+
+              </span>
+              <span id="modalSizeBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-50 text-royal-700 border border-purple-200">
+                Size: L
+              </span>
+            </div>
+
+            <h3 id="modalTitle" class="font-serif text-2xl font-bold text-imperial-950 leading-snug">Item Name</h3>
+            <p id="modalPrice" class="text-2xl font-extrabold text-royal-700">&#8358;15,000</p>
+
+            <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-200/80 space-y-1">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-royal-700">Tag &amp; Fabric Details</p>
+              <p id="modalTagDetails" class="text-xs font-semibold text-imperial-950">100% Cotton</p>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Description</p>
+              <p id="modalDescription" class="text-sm text-slate-600 leading-relaxed">Clean thrift piece.</p>
+            </div>
+
+            <p id="modalDeliveryNote" class="text-xs text-slate-600 pt-1">
+              &#128230; Pickup in Abeokuta &amp; Lagos &bull; Fast Nationwide Delivery across Nigeria.
+            </p>
+          </div>
+
+          <a id="modalWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg transition">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+            </svg>
+            <span id="modalWhatsappBtnText">Chat &amp; Buy on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="purple-gradient text-white py-8 mt-14 border-t border-purple-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white p-1 shadow-md shrink-0 flex items-center justify-center">
+          <img id="footerBrandLogoImg" alt="1888 Wears Logo" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <span class="font-serif text-base font-bold text-white">1888 Wears</span>
+          <span class="italic text-purple-100 ml-2">&ldquo;Get the imperial look&rdquo;</span>
+          <p class="mt-1 text-purple-100">Abeokuta &amp; Lagos, Nigeria &bull; Nationwide Delivery &bull; WhatsApp: 0708 146 3274</p>
+        </div>
+      </div>
+      <div class="text-center sm:text-right">
+        <p class="font-semibold">Shoes &bull; Sneakers &bull; Belts &bull; T-Shirts &bull; Jeans &bull; Chinos &bull; Parking Shirts &bull; Tops</p>
+        <p class="text-purple-200 mt-1">Unique SKU Tracking &bull; Multi-Angle &amp; AI Virtual Try-On</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // OFFICIAL 1888 WEARS CROWN MONOGRAM LOGO (VECTOR SVG DATA URI)
+    // =========================================================================
+    const DEFAULT_1888_CROWN_LOGO_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260">
+        <defs>
+          <linearGradient id="royalCrestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4C1D95"/>
+            <stop offset="50%" stop-color="#3B0764"/>
+            <stop offset="100%" stop-color="#13072E"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#royalCrestGrad)" stroke="url(#royalCrestGrad)" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Center Fleur-de-lis / Crown Spire -->
+          <path d="M160 18 C153 30 153 42 160 52 C167 42 167 30 160 18 Z" stroke-width="2"/>
+          <path d="M160 36 C149 32 142 39 148 47 C152 44 156 44 160 50 C164 44 168 44 172 47 C178 39 171 32 160 36 Z" stroke-width="1.5"/>
+          <!-- Inner Left & Right Pearls & Arches -->
+          <circle cx="131" cy="40" r="4"/>
+          <circle cx="189" cy="40" r="4"/>
+          <circle cx="105" cy="51" r="4"/>
+          <circle cx="215" cy="51" r="4"/>
+          <!-- Crown Body Arches -->
+          <path d="M107 82 L105 56 C116 66 125 65 131 46 C141 62 150 62 160 52 C170 62 179 62 189 46 C195 65 204 66 215 56 L213 82 Z" stroke-width="2.5"/>
+          <!-- Crown Base Band & Jewels -->
+          <rect x="106" y="85" width="108" height="9" rx="4.5"/>
+          <circle cx="132" cy="89.5" r="2" fill="#FFFFFF" stroke="none"/>
+          <circle cx="160" cy="89.5" r="2.5" fill="#FFFFFF" stroke="none"/>
+          <circle cx="188" cy="89.5" r="2" fill="#FFFFFF" stroke="none"/>
+          <!-- Bold Geometric "1888" Numerals -->
+          <!-- Numeral 1 -->
+          <path d="M56 124 L74 110 L86 110 L86 196 L71 196 L71 128 L56 138 Z" stroke="none"/>
+          <!-- Numeral 8 (First) -->
+          <path fill-rule="evenodd" stroke="none" d="M102 132 C102 116 114 108 131 108 C148 108 160 116 160 132 C160 142 154 149 146 152 C156 156 162 164 162 175 C162 191 149 199 131 199 C113 199 100 191 100 175 C100 164 106 156 116 152 C108 149 102 142 102 132 Z M117 133 C117 141 123 146 131 146 C139 146 145 141 145 133 C145 125 139 120 131 120 C123 120 117 125 117 133 Z M115 174 C115 182 122 187 131 187 C140 187 147 182 147 174 C147 165 140 160 131 160 C122 160 115 165 115 174 Z"/>
+          <!-- Numeral 8 (Second) -->
+          <path fill-rule="evenodd" stroke="none" d="M172 132 C172 116 184 108 201 108 C218 108 230 116 230 132 C230 142 224 149 216 152 C226 156 232 164 232 175 C232 191 219 199 201 199 C183 199 170 191 170 175 C170 164 176 156 186 152 C178 149 172 142 172 132 Z M187 133 C187 141 193 146 201 146 C209 146 215 141 215 133 C215 125 209 120 201 120 C193 120 187 125 187 133 Z M185 174 C185 182 192 187 201 187 C210 187 217 182 217 174 C217 165 210 160 201 160 C192 160 185 165 185 174 Z"/>
+          <!-- Numeral 8 (Third) -->
+          <path fill-rule="evenodd" stroke="none" d="M242 132 C242 116 254 108 271 108 C288 108 300 116 300 132 C300 142 294 149 286 152 C296 156 302 164 302 175 C302 191 289 199 271 199 C253 199 240 191 240 175 C240 164 246 156 256 152 C248 149 242 142 242 132 Z M257 133 C257 141 263 146 271 146 C279 146 285 141 285 133 C285 125 279 120 271 120 C263 120 257 125 257 133 Z M255 174 C255 182 262 187 271 187 C280 187 287 182 287 174 C287 165 280 160 271 160 C262 160 255 165 255 174 Z"/>
+          <!-- "WEARS" Wordmark & Flanking Side Bars -->
+          <rect x="64" y="218" width="44" height="4" rx="2" stroke="none"/>
+          <text x="160" y="227" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="4" stroke="none">WEARS</text>
+          <rect x="212" y="218" width="44" height="4" rx="2" stroke="none"/>
+        </g>
+      </svg>
+    `.trim();
+
+    const DEFAULT_LOGO_DATA_URI = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(DEFAULT_1888_CROWN_LOGO_SVG)}`;
+
+    function applyBrandLogoEverywhere() {
+      const logoSrc = storeSettings.customLogo || DEFAULT_LOGO_DATA_URI;
+      const targets = [
+        "headerBrandLogoImg",
+        "heroBrandLogoImg",
+        "studioLogoThumb",
+        "footerBrandLogoImg"
+      ];
+      targets.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.src = logoSrc;
+          el.onerror = () => {
+            el.src = DEFAULT_LOGO_DATA_URI;
+          };
+        }
+      });
+    }
+
+    // =========================================================================
+    // US / UK / EU AUTOMATIC SIZE CONVERSION & ENRICHMENT HELPER
+    // =========================================================================
+    const FOOTWEAR_SIZE_CHART = [
+      { eu: "37", us: "5.5", uk: "4.5" },
+      { eu: "38", us: "6", uk: "5" },
+      { eu: "39", us: "7", uk: "6" },
+      { eu: "40", us: "7.5", uk: "6.5" },
+      { eu: "41", us: "8.5", uk: "7.5" },
+      { eu: "42", us: "9", uk: "8" },
+      { eu: "43", us: "10", uk: "9" },
+      { eu: "44", us: "11", uk: "10" },
+      { eu: "45", us: "11.5", uk: "10.5" },
+      { eu: "46", us: "12.5", uk: "11.5" },
+      { eu: "47", us: "13.5", uk: "12.5" }
+    ];
+
+    const APPAREL_SIZE_CHART = {
+      XS: { us: "XS (34)", uk: "34" },
+      S: { us: "S (36)", uk: "36" },
+      M: { us: "M (38)", uk: "38" },
+      L: { us: "L (40)", uk: "40" },
+      XL: { us: "XL (42)", uk: "42" },
+      XXL: { us: "XXL (44)", uk: "44" },
+      "2XL": { us: "2XL (44)", uk: "44" },
+      "3XL": { us: "3XL (46)", uk: "46" }
+    };
+
+    function enrichSizeWithUSAndUK(rawSize, category = "") {
+      const clean = String(rawSize || "").trim();
+      if (!clean) return "";
+      if (/US\s*\d|US\s*[SMLX]|UK\s*\d/i.test(clean)) {
+        return clean;
+      }
+
+      const isFootwear = category === "Shoes" || category === "Sneakers";
+      const euMatch = clean.match(/(?:EU\s*)?(3[7-9]|4[0-7])(?:\.5)?/i);
+      if (euMatch && (isFootwear || /EU/i.test(clean))) {
+        const entry = FOOTWEAR_SIZE_CHART.find((row) => row.eu === euMatch[1]);
+        if (entry) {
+          return `EU ${entry.eu} (US ${entry.us} / UK ${entry.uk})`;
+        }
+      }
+
+      const ukOnlyMatch = clean.match(/^UK\s*(\d+(?:\.5)?)$/i);
+      if (ukOnlyMatch) {
+        const entry = FOOTWEAR_SIZE_CHART.find((row) => row.uk === ukOnlyMatch[1]);
+        if (entry) {
+          return `EU ${entry.eu} (US ${entry.us} / UK ${entry.uk})`;
+        }
+      }
+
+      const usOnlyMatch = clean.match(/^US\s*(\d+(?:\.5)?)$/i);
+      if (usOnlyMatch) {
+        const entry = FOOTWEAR_SIZE_CHART.find((row) => row.us === usOnlyMatch[1]);
+        if (entry) {
+          return `EU ${entry.eu} (US ${entry.us} / UK ${entry.uk})`;
+        }
+      }
+
+      const waistMatch = clean.match(/^(?:W|Waist\s*)?(2[8-9]|3[0-9]|4[0-4])$/i);
+      if (waistMatch && !isFootwear) {
+        const w = waistMatch[1];
+        return `Waist ${w} (US ${w} / UK ${w})`;
+      }
+
+      const letterKey = clean.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (APPAREL_SIZE_CHART[letterKey]) {
+        const mapped = APPAREL_SIZE_CHART[letterKey];
+        return `${letterKey} (US ${mapped.us} / UK ${mapped.uk})`;
+      }
+
+      return clean;
+    }
+
+    // =========================================================================
+    // MEDIA HELPERS: VIDEO UPLOAD & AUTOMATIC BACKGROUND REMOVAL / ENHANCEMENT
+    // =========================================================================
+    function isVideoMediaSrc(src) {
+      return typeof src === "string" && (src.startsWith("data:video/") || src.startsWith("blob:") || /\.(mp4|mov|webm|ogg)(\?|$)/i.test(src));
+    }
+
+    function readVideoFileAsMediaUrl(file, maxSizeMb = 25) {
+      return new Promise((resolve, reject) => {
+        if (file.size > maxSizeMb * 1024 * 1024) {
+          reject(new Error(`Video "${file.name}" exceeds ${maxSizeMb}MB. Please trim or compress it first.`));
+          return;
+        }
+        // For smaller videos (< 4MB) use Data URL so it persists in localStorage; larger videos use Object URL
+        if (file.size <= 4 * 1024 * 1024) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            if (typeof e.target?.result === "string") {
+              resolve(e.target.result);
+            } else {
+              resolve(URL.createObjectURL(file));
+            }
+          };
+          reader.onerror = () => resolve(URL.createObjectURL(file));
+          reader.readAsDataURL(file);
+        } else {
+          resolve(URL.createObjectURL(file));
+        }
+      });
+    }
+
+    // Fast client-side studio background cleanup & contrast enhancement fallback
+    function applyLocalStudioEnhanceAndBgClean(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth || img.width;
+            canvas.height = img.naturalHeight || img.height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.filter = "contrast(1.08) saturate(1.10) brightness(1.04)";
+            ctx.drawImage(img, 0, 0);
+            ctx.filter = "none";
+
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const d = imgData.data;
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Sample corner pixels to estimate uniform backdrop color
+            const sampleOffsets = [
+              0,
+              (w - 1) * 4,
+              ((h - 1) * w) * 4,
+              ((h - 1) * w + (w - 1)) * 4
+            ];
+            let bgR = 0, bgG = 0, bgB = 0;
+            sampleOffsets.forEach((idx) => {
+              bgR += d[idx];
+              bgG += d[idx + 1];
+              bgB += d[idx + 2];
+            });
+            bgR /= 4;
+            bgG /= 4;
+            bgB /= 4;
+
+            // Softly key out near-uniform backdrop pixels to crisp studio white
+            for (let i = 0; i < d.length; i += 4) {
+              const dist = Math.hypot(d[i] - bgR, d[i + 1] - bgG, d[i + 2] - bgB);
+              if (dist < 38) {
+                d[i] = 255;
+                d[i + 1] = 255;
+                d[i + 2] = 255;
+              } else if (dist < 56) {
+                const alpha = (dist - 38) / 18;
+                d[i] = Math.round(255 * (1 - alpha) + d[i] * alpha);
+                d[i + 1] = Math.round(255 * (1 - alpha) + d[i + 1] * alpha);
+                d[i + 2] = Math.round(255 * (1 - alpha) + d[i + 2] * alpha);
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+            resolve(canvas.toDataURL("image/jpeg", 0.88));
+          } catch (e) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    // AI Studio Photo Enhancement & Background Removal via Gemini 3.1 Flash Image
+    async function enhanceAndRemoveBackground(compressedDataUrl) {
+      const localCleaned = await applyLocalStudioEnhanceAndBgClean(compressedDataUrl);
+      try {
+        const base64Data = compressedDataUrl.split(",")[1];
+        if (!base64Data) return localCleaned;
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [
+            {
+              role: "user",
+              parts: [
+                {
+                  text: "Isolate the exact clothing item, shoe, or accessory from this photo by completely removing the original background and placing the item centered on a pure, clean studio white (#FFFFFF) e-commerce background with a soft natural contact shadow beneath it. Enhance lighting, sharpness, fabric texture, and color clarity while keeping 100% of the item's authentic design, logos, and thrift details completely unchanged."
+                },
+                { inlineData: { mimeType: "image/jpeg", data: base64Data } }
+              ]
+            }
+          ],
+          generationConfig: {
+            responseModalities: ["TEXT", "IMAGE"],
+            imageConfig: { aspectRatio: "3:4" }
+          }
+        };
+
+        const response = await fetchWithRetry(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }, 1);
+
+        const result = await response.json();
+        const parts = result?.candidates?.[0]?.content?.parts || [];
+        const imgPart = parts.find((p) => p.inlineData && p.inlineData.data);
+        if (!imgPart) return localCleaned;
+
+        const rawUrl = `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`;
+        const blobRes = await fetch(rawUrl);
+        const blob = await blobRes.blob();
+        return await compressImageFile(blob, 840, 0.86);
+      } catch (e) {
+        return localCleaned;
+      }
+    }
+
+    function inferImageMimeType(file) {
+      const explicit = String(file?.type || "").toLowerCase();
+      if (explicit.startsWith("image/")) return explicit;
+      const name = String(file?.name || "").toLowerCase();
+      if (name.endsWith(".png")) return "image/png";
+      if (name.endsWith(".webp")) return "image/webp";
+      if (name.endsWith(".gif")) return "image/gif";
+      if (name.endsWith(".bmp")) return "image/bmp";
+      if (name.endsWith(".svg")) return "image/svg+xml";
+      if (name.endsWith(".avif")) return "image/avif";
+      if (name.endsWith(".heic")) return "image/heic";
+      if (name.endsWith(".heif")) return "image/heif";
+      return "image/jpeg";
+    }
+
+    function normalizeImageBlob(file) {
+      if (file?.type && String(file.type).startsWith("image/")) return file;
+      return new Blob([file], { type: inferImageMimeType(file) });
+    }
+
+    async function convertHeicBlobIfNeeded(file, mimeType, isHeic) {
+      if (!isHeic) return null;
+      if (typeof window.heic2any === "function") {
+        try {
+          const out = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.88 });
+          return Array.isArray(out) ? out[0] : out;
+        } catch (e) {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    function renderDrawableToCompressedDataUrl(drawable, rawWidth, rawHeight, maxDim = 860, quality = 0.84, preferPng = false) {
+      let width = Number(rawWidth) || drawable.videoWidth || drawable.naturalWidth || drawable.width || 0;
+      let height = Number(rawHeight) || drawable.videoHeight || drawable.naturalHeight || drawable.height || 0;
+
+      if (!width || !height) {
+        throw new Error("Image has invalid or zero dimensions.");
+      }
+
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.max(1, Math.round((height * maxDim) / width));
+          width = maxDim;
+        } else {
+          width = Math.max(1, Math.round((width * maxDim) / height));
+          height = maxDim;
+        }
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        throw new Error("Could not initialize image canvas.");
+      }
+
+      if (!preferPng) {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(drawable, 0, 0, canvas.width, canvas.height);
+
+      // Keep transparency for PNG/WEBP/GIF when under compression size limits, otherwise use crisp JPEG
+      if (preferPng) {
+        const pngUrl = canvas.toDataURL("image/png");
+        if (pngUrl && pngUrl.length <= 1600000) {
+          return pngUrl;
+        }
+      }
+      return canvas.toDataURL("image/jpeg", quality);
+    }
+
+    function decodeViaImageElement(srcUrl, timeoutMs = 15000) {
+      return new Promise((resolve, reject) => {
+        if (!srcUrl) {
+          reject(new Error("Missing image source URL."));
+          return;
+        }
+        const img = new Image();
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            img.src = "";
+            reject(new Error("Timed out while decoding image."));
+          }
+        }, timeoutMs);
+
+        img.onload = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(img);
+        };
+        img.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          reject(new Error("Browser could not decode image element."));
+        };
+        img.src = srcUrl;
+      });
+    }
+
+    function readFileAsDataUrl(file, fallbackMimeType = "") {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          let result = e.target?.result;
+          if (typeof result === "string" && result.length > 0) {
+            // Fix missing or octet-stream MIME prefix on non-JPEG images when possible
+            if (result.startsWith("data:application/octet-stream;") && fallbackMimeType && fallbackMimeType.startsWith("image/")) {
+              result = result.replace("data:application/octet-stream;", `data:${fallbackMimeType};`);
+            }
+            resolve(result);
+          } else {
+            reject(new Error("Empty file data."));
+          }
+        };
+        reader.onerror = () => reject(new Error("Failed to read selected file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsArrayBuffer(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          if (e.target?.result instanceof ArrayBuffer) {
+            resolve(e.target.result);
+          } else {
+            reject(new Error("Failed to read file bytes."));
+          }
+        };
+        reader.onerror = () => reject(new Error("Could not read file bytes."));
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    async function compressImageFile(file, maxDim = 860, quality = 0.84) {
+      if (!file) {
+        throw new Error("No image file selected.");
+      }
+
+      const fileName = String(file.name || "").toLowerCase();
+      const fileType = String(file.type || "").toLowerCase();
+      const mimeType = inferImageMimeType(file);
+      const isHeic =
+        fileType.includes("heic") ||
+        fileType.includes("heif") ||
+        mimeType === "image/heic" ||
+        mimeType === "image/heif" ||
+        fileName.endsWith(".heic") ||
+        fileName.endsWith(".heif");
+
+      // Convert iPhone/HEIC/HEIF photos in-browser to JPEG first so standard decoders can read them
+      const convertedHeicBlob = await convertHeicBlobIfNeeded(file, mimeType, isHeic);
+      const workingBlob = convertedHeicBlob || normalizeImageBlob(file);
+      const effectiveMime = convertedHeicBlob ? "image/jpeg" : mimeType;
+      const preferPng =
+        !convertedHeicBlob &&
+        (effectiveMime === "image/png" || effectiveMime === "image/webp" || effectiveMime === "image/gif");
+
+      // Strategy 1: createImageBitmap on normalized/converted Blob
+      if (typeof window.createImageBitmap === "function") {
+        try {
+          const bitmap = await createImageBitmap(workingBlob);
+          try {
+            return renderDrawableToCompressedDataUrl(bitmap, bitmap.width, bitmap.height, maxDim, quality, preferPng);
+          } finally {
+            if (typeof bitmap.close === "function") {
+              bitmap.close();
+            }
+          }
+        } catch (bitmapErr) {
+          // Fall through to Object URL / Data URL / ArrayBuffer strategies
+        }
+      }
+
+      // Strategy 2: Object URL + HTMLImageElement
+      let objectUrl = "";
+      if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+        try {
+          objectUrl = URL.createObjectURL(workingBlob);
+          const img = await decodeViaImageElement(objectUrl);
+          return renderDrawableToCompressedDataUrl(
+            img,
+            img.naturalWidth || img.width,
+            img.naturalHeight || img.height,
+            maxDim,
+            quality,
+            preferPng
+          );
+        } catch (objErr) {
+          // Fall through to Data URL / ArrayBuffer strategies
+        } finally {
+          if (objectUrl && typeof URL.revokeObjectURL === "function") {
+            try {
+              URL.revokeObjectURL(objectUrl);
+            } catch (revokeErr) {
+              // Ignore revoke errors
+            }
+          }
+        }
+      }
+
+      // Strategy 3: FileReader Data URL + HTMLImageElement
+      try {
+        const dataUrl = await readFileAsDataUrl(workingBlob, effectiveMime);
+        const img = await decodeViaImageElement(dataUrl);
+        return renderDrawableToCompressedDataUrl(
+          img,
+          img.naturalWidth || img.width,
+          img.naturalHeight || img.height,
+          maxDim,
+          quality,
+          preferPng
+        );
+      } catch (dataUrlErr) {
+        // Fall through to ArrayBuffer Blob fallback
+      }
+
+      // Strategy 4: ArrayBuffer -> typed Blob -> Object URL (helps when file handles lack explicit MIME)
+      try {
+        const buffer = await readFileAsArrayBuffer(workingBlob);
+        const typedBlob = new Blob([buffer], {
+          type: effectiveMime.startsWith("image/") ? effectiveMime : "image/jpeg"
+        });
+        if (typeof window.createImageBitmap === "function") {
+          try {
+            const bitmap = await createImageBitmap(typedBlob);
+            try {
+              return renderDrawableToCompressedDataUrl(bitmap, bitmap.width, bitmap.height, maxDim, quality, preferPng);
+            } finally {
+              if (typeof bitmap.close === "function") {
+                bitmap.close();
+              }
+            }
+          } catch (e) {
+            // Try <img> with typedBlob URL
+          }
+        }
+        if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+          const fallbackUrl = URL.createObjectURL(typedBlob);
+          try {
+            const img = await decodeViaImageElement(fallbackUrl);
+            return renderDrawableToCompressedDataUrl(
+              img,
+              img.naturalWidth || img.width,
+              img.naturalHeight || img.height,
+              maxDim,
+              quality,
+              preferPng
+            );
+          } finally {
+            try {
+              URL.revokeObjectURL(fallbackUrl);
+            } catch (e) {
+              // Ignore
+            }
+          }
+        }
+      } catch (bufErr) {
+        // Final error below
+      }
+
+      if (isHeic) {
+        throw new Error(
+          "Could not convert this HEIC/HEIF photo automatically. In iPhone Settings > Camera > Formats, select 'Most Compatible' (JPEG) or share/save as JPG/PNG and try again."
+        );
+      }
+      throw new Error(
+        `Unable to decode "${file.name || "image"}" (${mimeType || "unknown format"}). Please try a PNG, JPG, WEBP, GIF, or HEIC image.`
+      );
+    }
+
+    function copyTextSafely(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // Fallback ignored
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function getShareableUrl(sku = "") {
+      try {
+        const currentHref = window.location.href;
+        if (!currentHref || currentHref === "about:srcdoc" || currentHref.startsWith("about:")) {
+          return sku ? `#sku=${encodeURIComponent(sku)}` : "#store";
+        }
+        const url = new URL(currentHref);
+        url.search = "";
+        url.hash = sku ? `sku=${encodeURIComponent(sku)}` : "";
+        return url.toString();
+      } catch (e) {
+        return sku ? `#sku=${encodeURIComponent(sku)}` : "#store";
+      }
+    }
+
+    function showToast(message, type = "info") {
+      try {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+
+        const toast = document.createElement("div");
+        const colorClasses =
+          type === "success"
+            ? "bg-emerald-600 text-white border-emerald-400"
+            : type === "warning"
+              ? "bg-amber-500 text-white border-amber-300"
+              : type === "error"
+                ? "bg-red-600 text-white border-red-400"
+                : "purple-gradient text-white border-purple-300";
+
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold flex items-center justify-between gap-3 transition-all duration-300 ${colorClasses}`;
+        toast.innerHTML = `
+          <span>${String(message || "")}</span>
+          <button type="button" class="text-white/80 hover:text-white font-extrabold text-sm leading-none">&times;</button>
+        `;
+        toast.querySelector("button").addEventListener("click", () => {
+          toast.remove();
+        });
+
+        container.appendChild(toast);
+        setTimeout(() => {
+          if (toast.isConnected) {
+            toast.style.opacity = "0";
+            setTimeout(() => toast.remove(), 250);
+          }
+        }, 3800);
+      } catch (e) {
+        // Ignore toast errors in restricted frames
+      }
+    }
+
+    // =========================================================================
+    // STORE CONFIGURATION, CATEGORIES & APPLICATION STATE
+    // =========================================================================
+    const STORAGE_KEY_ITEMS = "1888_wears_catalog_v1";
+    const STORAGE_KEY_SETTINGS = "1888_wears_settings_v1";
+    const apiKey = "";
+
+    const CATEGORIES = [
+      "All",
+      "Shoes",
+      "Sneakers",
+      "Belts",
+      "T-Shirts",
+      "Jeans",
+      "Chinos Trousers",
+      "Parking Shirts",
+      "Tops",
+      "Jackets & Hoodies",
+      "Caps & Accessories"
+    ];
+
+    const CATEGORY_SKU_CODES = {
+      "Shoes": "SHOE",
+      "Sneakers": "SNK",
+      "Belts": "BLT",
+      "T-Shirts": "TSH",
+      "Jeans": "JNS",
+      "Chinos Trousers": "CHN",
+      "Parking Shirts": "PRK",
+      "Tops": "TOP",
+      "Jackets & Hoodies": "JKT",
+      "Caps & Accessories": "ACC"
+    };
+
+    let storeSettings = {
+      whatsappNumber: "2347081463274",
+      deliveryNote: "Pickup in Abeokuta & Lagos • Fast Nationwide Delivery across Nigeria",
+      customLogo: ""
+    };
+
+    const appState = {
+      activeView: "customer",
+      selectedCategory: "All",
+      selectedStatus: "all",
+      searchQuery: "",
+      isBusy: false,
+      draftPhotos: [],
+      draftTagImg: null,
+      draftWornImg: null,
+      modalItem: null
+    };
+
+    // Prevent unhandled promise rejections (such as event/image/network rejections)
+    // from surfacing as uncaught [UNHANDLEDREJECTION] errors in the preview console.
+    window.addEventListener("unhandledrejection", (event) => {
+      event.preventDefault();
+      const reason = event?.reason;
+      const msg =
+        (typeof reason === "string" && reason) ||
+        reason?.message ||
+        "A background task encountered an issue. Please try again.";
+      if (!msg.toLowerCase().includes("abort")) {
+        showToast(msg, "warning");
+      }
+    });
+
+    window.addEventListener("error", (event) => {
+      if (event?.target && (event.target.tagName === "IMG" || event.target.tagName === "SCRIPT")) {
+        return;
+      }
+      if (event?.message) {
+        showToast(event.message, "warning");
+      }
+    });
+
+    // =========================================================================
+    // UNIQUE SKU GENERATOR (e.g., 1888-SNK-001)
+    // =========================================================================
+    function generateUniqueSku(category, excludeItemId = "") {
+      const code = CATEGORY_SKU_CODES[category] || "WR";
+      const prefix = `1888-${code}-`;
+      const existingSkus = new Set(
+        catalogItems
+          .filter((item) => item.id !== excludeItemId && item.sku)
+          .map((item) => item.sku.toUpperCase())
+      );
+
+      let seq = 1;
+      while (true) {
+        const candidate = `${prefix}${String(seq).padStart(3, "0")}`;
+        if (!existingSkus.has(candidate)) {
+          return candidate;
+        }
+        seq++;
+      }
+    }
+
+    // =========================================================================
+    // CANVAS ILLUSTRATION GENERATOR FOR STARTER THRIFT CATALOG
+    // =========================================================================
+    function createStarterVisual(kind, mode = "item") {
+      const canvas = document.createElement("canvas");
+      canvas.width = 480;
+      canvas.height = 600;
+      const ctx = canvas.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 0, 600);
+      if (mode === "worn") {
+        bg.addColorStop(0, "#4C1D95");
+        bg.addColorStop(1, "#1E1B4B");
+      } else if (mode === "angle2") {
+        bg.addColorStop(0, "#FAF5FF");
+        bg.addColorStop(1, "#F3E8FF");
+      } else {
+        bg.addColorStop(0, "#FFFFFF");
+        bg.addColorStop(1, "#F5F3FF");
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 480, 600);
+
+      if (mode === "worn") {
+        const spot = ctx.createRadialGradient(240, 260, 20, 240, 280, 260);
+        spot.addColorStop(0, "rgba(255, 255, 255, 0.24)");
+        spot.addColorStop(1, "rgba(30, 27, 75, 0)");
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, 480, 600);
+
+        ctx.fillStyle = "#4A3525";
+        if (kind === "sneaker" || kind === "chinos") {
+          ctx.fillStyle = kind === "chinos" ? "#D2B48C" : "#1E293B";
+          ctx.fillRect(155, 80, 72, 370);
+          ctx.fillRect(253, 80, 72, 370);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.roundRect(138, 445, 96, 48, 16);
+          ctx.roundRect(246, 445, 96, 48, 16);
+          ctx.fill();
+          ctx.fillStyle = "#8B5CF6";
+          ctx.fillRect(142, 482, 88, 8);
+          ctx.fillRect(250, 482, 88, 8);
+        } else {
+          ctx.beginPath();
+          ctx.arc(240, 115, 42, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(222, 152, 36, 30);
+
+          ctx.fillStyle = kind === "shirt" ? "#5B21B6" : "#1E1B4B";
+          ctx.beginPath();
+          ctx.roundRect(145, 178, 190, 250, 26);
+          ctx.fill();
+
+          if (kind === "belt") {
+            ctx.fillStyle = "#E2D5B7";
+            ctx.fillRect(155, 360, 170, 140);
+            ctx.fillStyle = "#4E2A14";
+            ctx.fillRect(155, 368, 170, 22);
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 4;
+            ctx.strokeRect(222, 365, 36, 28);
+          }
+        }
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.beginPath();
+        ctx.roundRect(105, 528, 270, 36, 18);
+        ctx.fill();
+        ctx.fillStyle = "#6D28D9";
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("1888 WEARS • ON-MODEL LOOK", 240, 551);
+      } else {
+        ctx.fillStyle = "rgba(124, 58, 237, 0.10)";
+        ctx.beginPath();
+        ctx.ellipse(240, 460, 135, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (kind === "sneaker") {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.strokeStyle = "#DDD6FE";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(90, 270, 300, 115, [45, 75, 16, 16]);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#1E1B4B";
+          ctx.fillRect(92, 365, 296, 22);
+          ctx.fillStyle = mode === "angle2" ? "#A855F7" : "#7C3AED";
+          ctx.fillRect(155, 305, 120, 18);
+        } else if (kind === "shirt") {
+          ctx.fillStyle = mode === "angle2" ? "#6D28D9" : "#4C1D95";
+          ctx.beginPath();
+          ctx.moveTo(165, 140);
+          ctx.lineTo(315, 140);
+          ctx.lineTo(395, 220);
+          ctx.lineTo(355, 265);
+          ctx.lineTo(325, 235);
+          ctx.lineTo(325, 440);
+          ctx.lineTo(155, 440);
+          ctx.lineTo(155, 235);
+          ctx.lineTo(125, 265);
+          ctx.lineTo(85, 220);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.35)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(240, 155);
+          ctx.lineTo(240, 440);
+          ctx.stroke();
+        } else if (kind === "belt") {
+          ctx.strokeStyle = "#4E2A14";
+          ctx.lineWidth = 28;
+          ctx.beginPath();
+          ctx.arc(240, 290, 105, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = "#8B5CF6";
+          ctx.lineWidth = 8;
+          ctx.strokeRect(322, 266, 42, 48);
+        } else if (kind === "chinos") {
+          ctx.fillStyle = "#D2B48C";
+          ctx.beginPath();
+          ctx.moveTo(160, 135);
+          ctx.lineTo(320, 135);
+          ctx.lineTo(340, 445);
+          ctx.lineTo(260, 445);
+          ctx.lineTo(240, 260);
+          ctx.lineTo(220, 445);
+          ctx.lineTo(140, 445);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        if (mode === "angle2") {
+          ctx.fillStyle = "#7C3AED";
+          ctx.font = "bold 12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("DETAIL / SIDE ANGLE SHOT", 240, 525);
+        }
+      }
+
+      return canvas.toDataURL("image/png");
+    }
+
+    const DEFAULT_ITEMS = [
+      {
+        id: "item-1888-1",
+        sku: "1888-SNK-001",
+        title: "Nike Air Force 1 Low '07 Crisp White",
+        category: "Sneakers",
+        condition: "Grade A+ (Like New)",
+        size: "EU 43 (US 10 / UK 9)",
+        price: 28000,
+        status: "available",
+        tagDetails: "Brand: Nike | Authentic Leather Upper | Clean Original Outsole",
+        description: "Super clean UK bale selection, zero heel drag, crisp white leather. Ready for immediate pickup in Abeokuta/Lagos or nationwide waybill.",
+        photos: [createStarterVisual("sneaker", "item"), createStarterVisual("sneaker", "angle2")],
+        wornImg: createStarterVisual("sneaker", "worn"),
+        createdAt: Date.now() - 40000
+      },
+      {
+        id: "item-1888-2",
+        sku: "1888-PRK-001",
+        title: "Vintage Oxford Checkered Parking Shirt",
+        category: "Parking Shirts",
+        condition: "Grade A+ (Like New)",
+        size: "L (US L (40) / UK 40)",
+        price: 9500,
+        status: "available",
+        tagDetails: "Brand: Tommy Hilfiger | 100% Breathable Cotton | Button-Down Collar",
+        description: "Sharp imperial fit parking shirt for corporate casual or weekend smart look. Freshly steamed and ready to rock.",
+        photos: [createStarterVisual("shirt", "item"), createStarterVisual("shirt", "angle2")],
+        wornImg: createStarterVisual("shirt", "worn"),
+        createdAt: Date.now() - 30000
+      },
+      {
+        id: "item-1888-3",
+        sku: "1888-BLT-001",
+        title: "Italian Full-Grain Brown Leather Belt",
+        category: "Belts",
+        condition: "Grade A (Clean Thrift)",
+        size: "Waist 32 - 38 (US 32-38 / UK 32-38)",
+        price: 7500,
+        status: "available",
+        tagDetails: "Genuine Cowhide Leather | Solid Imperial Buckle",
+        description: "Heavy-duty genuine leather strap that will never peel. Pairs effortlessly with chinos, jeans, or native trousers.",
+        photos: [createStarterVisual("belt", "item")],
+        wornImg: createStarterVisual("belt", "worn"),
+        createdAt: Date.now() - 20000
+      },
+      {
+        id: "item-1888-4",
+        sku: "1888-CHN-001",
+        title: "Dockers Slim-Tapered Sand Chinos Trousers",
+        category: "Chinos Trousers",
+        condition: "Grade A+ (Like New)",
+        size: "Waist 34 (US 34 / UK 34)",
+        price: 12000,
+        status: "available",
+        tagDetails: "Brand: Dockers | 98% Cotton, 2% Stretch Elastane",
+        description: "Clean sand-khaki chinos with comfortable stretch fit. No fades, no stains, neat hem.",
+        photos: [createStarterVisual("chinos", "item")],
+        wornImg: createStarterVisual("chinos", "worn"),
+        createdAt: Date.now() - 10000
+      }
+    ];
+
+    let catalogItems = [];
+
+    // =========================================================================
+    // STORAGE & DATA HELPERS
+    // =========================================================================
+    function normalizeItemRecord(item, index) {
+      const photos = Array.isArray(item.photos) && item.photos.length > 0
+        ? item.photos
+        : item.originalImg
+          ? [item.originalImg]
+          : [];
+      const sku = item.sku || `1888-WR-${String(index + 1).padStart(3, "0")}`;
+      return {
+        ...item,
+        sku,
+        photos
+      };
+    }
+
+    function loadSavedData() {
+      try {
+        const rawSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (rawSettings) {
+          storeSettings = { ...storeSettings, ...JSON.parse(rawSettings) };
+        }
+      } catch (e) {
+        // Fallback to defaults
+      }
+
+      try {
+        const rawItems = localStorage.getItem(STORAGE_KEY_ITEMS);
+        if (rawItems) {
+          const parsed = JSON.parse(rawItems);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            catalogItems = parsed.map(normalizeItemRecord);
+            return;
+          }
+        }
+      } catch (e) {
+        // Fallback to starter catalog
+      }
+
+      catalogItems = [...DEFAULT_ITEMS];
+      saveCatalogToStorage();
+    }
+
+    function saveCatalogToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(catalogItems));
+      } catch (e) {
+        showToast("Storage full! Export a JSON backup or remove old sold items.", "warning");
+      }
+    }
+
+    function saveSettingsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(storeSettings));
+      } catch (e) {
+        // Ignore storage error
+      }
+    }
+
+    function formatNaira(amount) {
+      const num = Number(amount) || 0;
+      return "₦" + num.toLocaleString("en-NG");
+    }
+
+    function normalizeNigerianPhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.startsWith("0") && digits.length === 11) {
+        digits = "234" + digits.slice(1);
+      } else if (!digits.startsWith("234") && digits.length === 10) {
+        digits = "234" + digits;
+      }
+      return digits || "2347081463274";
+    }
+
+    function buildWhatsAppOrderUrl(item) {
+      const phone = normalizeNigerianPhone(storeSettings.whatsappNumber);
+      const itemLink = getShareableUrl(item.sku);
+      const statusText = item.status === "sold" ? " (Checking if a similar piece is available)" : "";
+      const message =
+        `Hello 1888 Wears! 👑\n` +
+        `I'm interested in ordering this item${statusText}:\n\n` +
+        `• *SKU:* ${item.sku}\n` +
+        `• *Item:* ${item.title}\n` +
+        `• *Size:* ${item.size}\n` +
+        `• *Condition:* ${item.condition}\n` +
+        `• *Price:* ${formatNaira(item.price)}\n` +
+        `• *Link:* ${itemLink}\n\n` +
+        `Please confirm availability and delivery fee to my location.`;
+      return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Build all gallery slides for a given SKU item (supports images + videos)
+    function getItemGallerySlides(item) {
+      const slides = [];
+      if (item.wornImg) {
+        slides.push({ label: "Worn Look", src: item.wornImg, isVideo: false });
+      }
+      const angles = Array.isArray(item.photos) ? item.photos : [];
+      let videoIdx = 0;
+      let photoIdx = 0;
+      angles.forEach((src) => {
+        const isVid = isVideoMediaSrc(src);
+        if (isVid) {
+          videoIdx++;
+          slides.push({
+            label: `Video ${videoIdx}`,
+            src,
+            isVideo: true
+          });
+        } else {
+          photoIdx++;
+          slides.push({
+            label: angles.filter((a) => !isVideoMediaSrc(a)).length > 1 ? `Angle ${photoIdx}` : "Item Photo",
+            src,
+            isVideo: false
+          });
+        }
+      });
+      if (item.tagImg) {
+        slides.push({ label: "Size / Brand Tag", src: item.tagImg, isVideo: false });
+      }
+      return slides;
+    }
+
+    // =========================================================================
+    // GEMINI API INTEGRATION: TAG READER & AI WORN LOOK GENERATOR
+    // =========================================================================
+    async function fetchWithRetry(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+          if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+            await new Promise((r) => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          const errMsg = await res.text();
+          throw new Error(`API Error (${res.status}): ${errMsg}`);
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // 1. Auto-Read Tag & Product Details using Gemini 2.5 Flash
+    async function autoReadTagAndItem() {
+      if (appState.isBusy) return;
+      const primaryPhoto = appState.draftPhotos.find((src) => !isVideoMediaSrc(src));
+      if (!appState.draftTagImg && !primaryPhoto) {
+        showToast("Please upload a Tag Photo or Item Photo first!", "warning");
+        return;
+      }
+
+      appState.isBusy = true;
+      const btnText = document.getElementById("aiReadTagBtnText");
+      btnText.textContent = "Reading Tag & Details...";
+
+      try {
+        const parts = [
+          {
+            text: `You are an expert thrift fashion & footwear cataloger for "1888 Wears" in Nigeria.
+Analyze the provided clothing/shoe image(s) (product photo and/or neck/size label tag) and extract structured details so the shop owner can list it immediately.
+Return valid JSON matching the schema.`
+          }
+        ];
+
+        if (appState.draftTagImg) {
+          const base64 = appState.draftTagImg.split(",")[1];
+          parts.push({ inlineData: { mimeType: "image/jpeg", data: base64 } });
+        }
+        if (primaryPhoto) {
+          const base64 = primaryPhoto.split(",")[1];
+          parts.push({ inlineData: { mimeType: "image/jpeg", data: base64 } });
+        }
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ role: "user", parts }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                title: { type: "STRING", description: "Catchy, clear product name including brand if visible" },
+                category: {
+                  type: "STRING",
+                  description: "One of: Shoes, Sneakers, Belts, T-Shirts, Jeans, Chinos Trousers, Parking Shirts, Tops, Jackets & Hoodies, Caps & Accessories"
+                },
+                size: { type: "STRING", description: "Extracted size e.g. EU 43, UK 9, L, XL, Waist 34, Adjustable" },
+                tagDetails: { type: "STRING", description: "Brand, fabric composition, country of origin, care or serial info read from the tag" },
+                description: { type: "STRING", description: "Short persuasive sales description for Nigerian buyers highlighting fit and quality" },
+                suggestedCondition: {
+                  type: "STRING",
+                  description: "One of: Grade A+ (Like New), Grade A (Clean Thrift), Grade B (Good Wear), Deadstock / Brand New"
+                }
+              },
+              required: ["title", "category", "size", "tagDetails", "description", "suggestedCondition"]
+            }
+          }
+        };
+
+        const response = await fetchWithRetry(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJson) throw new Error("Could not read tag details. Try a clearer photo.");
+
+        const parsed = JSON.parse(rawJson);
+
+        const catSelect = document.getElementById("itemCategorySelect");
+        for (const opt of catSelect.options) {
+          if (opt.value.toLowerCase() === String(parsed.category || "").toLowerCase()) {
+            catSelect.value = opt.value;
+            if (!document.getElementById("editingItemId").value) {
+              document.getElementById("itemSkuInput").value = generateUniqueSku(opt.value);
+            }
+            break;
+          }
+        }
+
+        if (parsed.title) document.getElementById("itemTitleInput").value = parsed.title;
+        if (parsed.size) {
+          document.getElementById("itemSizeInput").value = enrichSizeWithUSAndUK(parsed.size, catSelect.value);
+        }
+        if (parsed.tagDetails) document.getElementById("itemTagDetailsInput").value = parsed.tagDetails;
+        if (parsed.description) document.getElementById("itemDescInput").value = parsed.description;
+
+        const condSelect = document.getElementById("itemConditionSelect");
+        for (const opt of condSelect.options) {
+          if (opt.value.toLowerCase().includes(String(parsed.suggestedCondition || "").toLowerCase().slice(0, 8))) {
+            condSelect.value = opt.value;
+            break;
+          }
+        }
+
+        showToast("Tag & item details auto-filled! Check price and publish.", "success");
+      } catch (err) {
+        showToast(err.message || "Tag scan failed. You can still type details manually.", "error");
+      } finally {
+        appState.isBusy = false;
+        btnText.textContent = "Auto-Read Tag & Details";
+      }
+    }
+
+    // 2. Generate AI "Worn Look" Photo using Gemini 3.1 Flash Image
+    async function generateWornLookPhoto() {
+      if (appState.isBusy) return;
+      const primaryPhoto = appState.draftPhotos.find((src) => !isVideoMediaSrc(src));
+      if (!primaryPhoto) {
+        showToast("Upload at least one Shoe or Clothing Photo (image) first!", "warning");
+        return;
+      }
+
+      appState.isBusy = true;
+      const btnText = document.getElementById("aiGenerateWornBtnText");
+      const loadingBox = document.getElementById("studioLoadingBox");
+      const badge = document.getElementById("wornStatusBadge");
+
+      btnText.textContent = "Generating Worn Photo...";
+      loadingBox.classList.remove("hidden");
+      badge.textContent = "AI Rendering...";
+      badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-purple-100 text-royal-700 animate-pulse-purple";
+
+      try {
+        const category = document.getElementById("itemCategorySelect").value;
+        const title = document.getElementById("itemTitleInput").value.trim() || category;
+        const modelStyle = document.getElementById("modelStyleSelect").value;
+
+        let framingInstructions = "";
+        if (category === "Shoes" || category === "Sneakers") {
+          framingInstructions = `Focus the editorial fashion photograph clearly on the lower body, legs, and feet of the model wearing the EXACT pair of ${title} shown in the reference image. Show crisp ground contact, natural walking stride, and paired tailored trousers or clean denim that lets the footwear stand out clearly.`;
+        } else if (category === "Belts") {
+          framingInstructions = `Frame a sharp mid-body fashion lookbook shot highlighting the model's waist where they are wearing the EXACT belt (${title}) from the reference image threaded cleanly through tailored chinos or denim trousers, tucked-in crisp shirt, and natural studio lighting.`;
+        } else if (category === "Jeans" || category === "Chinos Trousers") {
+          framingInstructions = `Frame a full-body / three-quarter lower-body editorial fashion shot showing the model wearing the EXACT pair of ${title} from the reference image, highlighting the authentic trouser fit, fabric drape, and clean footwear.`;
+        } else {
+          framingInstructions = `Frame a clean editorial fashion lookbook photograph showing the model wearing the EXACT ${title} (${category}) from the reference image. Coordinate stylish complementary trousers/bottoms and accessories suitable for contemporary Lagos/Abeokuta upscale streetwear.`;
+        }
+
+        const prompt = `Create a photorealistic, high-conversion e-commerce & lookbook photograph showing a ${modelStyle} wearing the exact item from the uploaded reference image.
+
+CRITICAL RULES:
+1. Preserve 100% of the uploaded item's exact colors, patterns, logos, stitching, texture, buttons, laces, or buckle details. Do NOT redesign or alter the item.
+2. ${framingInstructions}
+3. Setting: Clean, bright luxury white & subtle lavender-tinted architectural studio backdrop with natural editorial daylight, realistic skin texture, authentic fabric creases, and sharp focus.`;
+
+        const base64Data = primaryPhoto.split(",")[1];
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+        const payload = {
+          contents: [
+            {
+              role: "user",
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType: "image/jpeg", data: base64Data } }
+              ]
+            }
+          ],
+          generationConfig: {
+            responseModalities: ["TEXT", "IMAGE"],
+            imageConfig: { aspectRatio: "3:4" }
+          }
+        };
+
+        const response = await fetchWithRetry(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const parts = result?.candidates?.[0]?.content?.parts || [];
+        const imgPart = parts.find((p) => p.inlineData && p.inlineData.data);
+
+        if (!imgPart) {
+          throw new Error("Could not generate worn look photo. Please try again.");
+        }
+
+        const rawDataUrl = `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`;
+        const blobRes = await fetch(rawDataUrl);
+        const blob = await blobRes.blob();
+        const compressedWorn = await compressImageFile(blob, 820, 0.85);
+
+        appState.draftWornImg = compressedWorn;
+        updateStudioPreviewBoxes();
+        showToast("Worn look photo added to this SKU's gallery!", "success");
+      } catch (err) {
+        badge.textContent = "Retry Needed";
+        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-700";
+        showToast(err.message || "Failed to generate worn photo.", "error");
+      } finally {
+        appState.isBusy = false;
+        loadingBox.classList.add("hidden");
+        btnText.textContent = "Generate Worn Look Photo";
+      }
+    }
+
+    // =========================================================================
+    // STOREFRONT RENDERING (CUSTOMER VIEW)
+    // =========================================================================
+    function renderCategoryPills() {
+      const bar = document.getElementById("categoryFilterBar");
+      bar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const active = appState.selectedCategory === cat;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat;
+        btn.className = active
+          ? "shrink-0 px-4 py-2 rounded-full text-xs font-bold purple-gradient text-white shadow-sm transition"
+          : "shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-purple-200 text-imperial-950 hover:border-royal-500 transition";
+        btn.addEventListener("click", () => {
+          appState.selectedCategory = cat;
+          renderCategoryPills();
+          renderCustomerStorefront();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function getFilteredItems() {
+      return catalogItems.filter((item) => {
+        if (appState.selectedCategory !== "All" && item.category !== appState.selectedCategory) {
+          return false;
+        }
+        if (appState.selectedStatus === "available" && item.status !== "available") {
+          return false;
+        }
+        if (appState.selectedStatus === "sold" && item.status !== "sold") {
+          return false;
+        }
+        if (appState.searchQuery.trim()) {
+          const q = appState.searchQuery.toLowerCase();
+          const haystack = `${item.sku} ${item.title} ${item.category} ${item.size} ${item.condition} ${item.tagDetails} ${item.description}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCustomerStorefront() {
+      const grid = document.getElementById("productGrid");
+      const emptyState = document.getElementById("storeEmptyState");
+      const summaryText = document.getElementById("catalogSummaryText");
+      const deliveryNoteDisplay = document.getElementById("deliveryNoteDisplay");
+
+      deliveryNoteDisplay.textContent = storeSettings.deliveryNote;
+
+      const filtered = getFilteredItems();
+      summaryText.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "wear" : "wears"}${appState.selectedCategory !== "All" ? ` in ${appState.selectedCategory}` : ""}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = "";
+
+      filtered.forEach((item) => {
+        const isSold = item.status === "sold";
+        const slides = getItemGallerySlides(item);
+        let activeSlideIdx = 0;
+
+        const card = document.createElement("article");
+        card.className = "imperial-card rounded-3xl overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5 hover:shadow-xl";
+        const firstSlide = slides[0] || { src: "", isVideo: false };
+
+        card.innerHTML = `
+          <div>
+            <!-- Image & Video Container with Multi-Angle & Worn Switcher -->
+            <div class="relative aspect-[3/4] bg-purple-50 overflow-hidden group cursor-pointer card-img-trigger">
+              <img src="${firstSlide.isVideo ? "" : firstSlide.src}" alt="${item.title}" class="card-main-photo ${firstSlide.isVideo ? "hidden" : ""} w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <video src="${firstSlide.isVideo ? firstSlide.src : ""}" class="card-main-video ${firstSlide.isVideo ? "" : "hidden"} w-full h-full object-cover bg-black" muted loop playsinline autoplay></video>
+
+              <!-- Top Badges: Unified SKU + Availability -->
+              <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider bg-white/95 text-royal-700 border border-purple-200 shadow-xs">
+                  ${item.sku}
+                </span>
+                ${isSold
+                  ? `<span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-red-600 text-white shadow">SOLD</span>`
+                  : `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-600/95 text-white shadow">Available</span>`
+                }
+              </div>
+
+              <!-- Multi-Photo / Worn Switcher Bar at Bottom of Photo -->
+              <div class="absolute bottom-3 left-3 right-3 flex items-center gap-1 bg-imperial-950/80 backdrop-blur-md p-1 rounded-xl border border-white/15 overflow-x-auto no-scrollbar" onclick="event.stopPropagation()">
+                ${slides.map((s, idx) => `
+                  <button type="button" data-slide-idx="${idx}"
+                    class="card-slide-btn shrink-0 flex-1 py-1 px-2 rounded-lg text-[10px] font-bold transition ${idx === 0 ? "bg-royal-500 text-white shadow-xs" : "text-purple-100 hover:text-white"}">
+                    ${s.label}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md truncate">
+                  ${item.condition.split("(")[0].trim()}
+                </span>
+                <span class="text-[11px] font-bold text-royal-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-md shrink-0">
+                  Size: ${item.size}
+                </span>
+              </div>
+
+              <h3 class="font-bold text-base text-imperial-950 leading-snug line-clamp-2 cursor-pointer hover:text-royal-600 card-title-trigger">
+                ${item.title}
+              </h3>
+
+              <p class="text-xs text-slate-500 line-clamp-2">${item.tagDetails || item.description}</p>
+            </div>
+          </div>
+
+          <!-- Price & WhatsApp CTA -->
+          <div class="px-4 pb-4 pt-2 border-t border-purple-100 space-y-2.5">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xl font-extrabold text-royal-700">${formatNaira(item.price)}</span>
+              <button type="button" class="inspect-detail-btn text-xs font-bold text-imperial-950 hover:text-royal-600">
+                ${slides.length} Media &amp; Details &rarr;
+              </button>
+            </div>
+
+            <a href="${buildWhatsAppOrderUrl(item)}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+              </svg>
+              <span>${isSold ? "Sold • Ask Similar on WhatsApp" : "Chat & Buy on WhatsApp"}</span>
+            </a>
+          </div>
+        `;
+
+        // Switch between Worn Look, Photos & Videos inside Card
+        const mainPhotoEl = card.querySelector(".card-main-photo");
+        const mainVideoEl = card.querySelector(".card-main-video");
+        const slideBtns = card.querySelectorAll(".card-slide-btn");
+        slideBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeSlideIdx = Number(btn.dataset.slideIdx) || 0;
+            const chosen = slides[activeSlideIdx];
+            if (chosen.isVideo) {
+              mainPhotoEl.classList.add("hidden");
+              mainVideoEl.src = chosen.src;
+              mainVideoEl.classList.remove("hidden");
+              mainVideoEl.play().catch(() => {});
+            } else {
+              mainVideoEl.pause();
+              mainVideoEl.classList.add("hidden");
+              mainPhotoEl.src = chosen.src;
+              mainPhotoEl.classList.remove("hidden");
+            }
+            slideBtns.forEach((b, i) => {
+              b.className = i === activeSlideIdx
+                ? "card-slide-btn shrink-0 flex-1 py-1 px-2 rounded-lg text-[10px] font-bold transition bg-royal-500 text-white shadow-xs"
+                : "card-slide-btn shrink-0 flex-1 py-1 px-2 rounded-lg text-[10px] font-bold transition text-purple-100 hover:text-white";
+            });
+          });
+        });
+
+        // Open Full Details Modal
+        const openDetail = () => openProductModal(item);
+        card.querySelector(".card-img-trigger").addEventListener("click", openDetail);
+        card.querySelector(".card-title-trigger").addEventListener("click", openDetail);
+        card.querySelector(".inspect-detail-btn").addEventListener("click", openDetail);
+
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // PRODUCT DETAIL & MULTI-PHOTO GALLERY MODAL
+    // =========================================================================
+    function openProductModal(item) {
+      appState.modalItem = item;
+      const slides = getItemGallerySlides(item);
+
+      document.getElementById("modalSkuBadge").textContent = item.sku;
+      document.getElementById("modalCategoryTag").textContent = item.category;
+      document.getElementById("modalConditionBadge").textContent = item.condition;
+      document.getElementById("modalSizeBadge").textContent = `Size: ${item.size}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalPrice").textContent = formatNaira(item.price);
+      document.getElementById("modalTagDetails").textContent = item.tagDetails || "Verified Thrift Selection";
+      document.getElementById("modalDescription").textContent = item.description || "Handpicked quality wear from 1888 Wears.";
+      document.getElementById("modalDeliveryNote").textContent = `📦 ${storeSettings.deliveryNote}`;
+
+      const soldOverlay = document.getElementById("modalSoldOverlay");
+      soldOverlay.classList.toggle("hidden", item.status !== "sold");
+
+      const waLink = document.getElementById("modalWhatsappLink");
+      waLink.href = buildWhatsAppOrderUrl(item);
+      document.getElementById("modalWhatsappBtnText").textContent =
+        item.status === "sold"
+          ? `Sold Out • Ask on WhatsApp (${item.sku})`
+          : `Order ${item.sku} on WhatsApp (${formatNaira(item.price)})`;
+
+      // Populate multi-photo gallery thumbnails
+      const thumbsContainer = document.getElementById("modalGalleryThumbs");
+      thumbsContainer.innerHTML = "";
+
+      const setModalSlide = (idx) => {
+        const chosen = slides[idx] || slides[0];
+        if (!chosen) return;
+        const modalImg = document.getElementById("modalMainImg");
+        const modalVid = document.getElementById("modalMainVideo");
+        if (chosen.isVideo) {
+          modalImg.classList.add("hidden");
+          modalVid.src = chosen.src;
+          modalVid.classList.remove("hidden");
+          modalVid.play().catch(() => {});
+        } else {
+          modalVid.pause();
+          modalVid.classList.add("hidden");
+          modalImg.src = chosen.src;
+          modalImg.classList.remove("hidden");
+        }
+        document.getElementById("modalActivePhotoLabel").textContent = `${chosen.label} (${idx + 1}/${slides.length})`;
+        thumbsContainer.querySelectorAll("button").forEach((b, i) => {
+          b.className = i === idx
+            ? "shrink-0 w-16 h-20 rounded-xl overflow-hidden border-2 border-royal-600 shadow-sm relative"
+            : "shrink-0 w-16 h-20 rounded-xl overflow-hidden border border-purple-200 opacity-75 hover:opacity-100 relative";
+        });
+      };
+
+      slides.forEach((slide, idx) => {
+        const thumbBtn = document.createElement("button");
+        thumbBtn.type = "button";
+        thumbBtn.innerHTML = slide.isVideo
+          ? `<div class="w-full h-full bg-imperial-950 text-white flex items-center justify-center text-sm">&#9654;</div>
+             <span class="absolute bottom-0 inset-x-0 bg-imperial-950/80 text-white text-[9px] font-bold py-0.5 truncate px-1">${slide.label}</span>`
+          : `<img src="${slide.src}" alt="${slide.label}" class="w-full h-full object-cover" />
+             <span class="absolute bottom-0 inset-x-0 bg-imperial-950/80 text-white text-[9px] font-bold py-0.5 truncate px-1">${slide.label}</span>`;
+        thumbBtn.addEventListener("click", () => setModalSlide(idx));
+        thumbsContainer.appendChild(thumbBtn);
+      });
+
+      setModalSlide(0);
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    document.getElementById("modalCopyItemLinkBtn").addEventListener("click", () => {
+      if (!appState.modalItem) return;
+      const itemUrl = getShareableUrl(appState.modalItem.sku);
+      copyTextSafely(itemUrl);
+      showToast(`Direct link copied for ${appState.modalItem.sku}!`, "success");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("modalMainVideo").pause();
+      document.getElementById("productModal").classList.add("hidden");
+    });
+    document.getElementById("productModal").addEventListener("click", (e) => {
+      if (e.target.id === "productModal") {
+        document.getElementById("modalMainVideo").pause();
+        document.getElementById("productModal").classList.add("hidden");
+      }
+    });
+
+    // =========================================================================
+    // OWNER STUDIO & INVENTORY MANAGEMENT
+    // =========================================================================
+    function renderAdminInventoryList() {
+      const list = document.getElementById("adminInventoryList");
+      document.getElementById("adminStockCount").textContent = String(catalogItems.length);
+      list.innerHTML = "";
+
+      if (catalogItems.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No wears listed yet. Use the form on the left to add your first item!</p>`;
+        return;
+      }
+
+      catalogItems.forEach((item) => {
+        const isSold = item.status === "sold";
+        const photoCount = (item.photos?.length || 0) + (item.wornImg ? 1 : 0);
+        const firstImage = item.wornImg || (item.photos || []).find((src) => !isVideoMediaSrc(src)) || DEFAULT_LOGO_DATA_URI;
+        const row = document.createElement("div");
+        row.className = "p-3 rounded-2xl border border-purple-200 bg-purple-50/40 flex items-center justify-between gap-3";
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${firstImage}" alt="${item.title}" class="w-14 h-16 rounded-xl object-cover bg-white border border-purple-200 shrink-0" />
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-royal-600 text-white tracking-wider">${item.sku}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isSold ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"}">
+                  ${isSold ? "SOLD" : "Available"}
+                </span>
+                <span class="text-[11px] font-extrabold text-imperial-950">${formatNaira(item.price)}</span>
+              </div>
+              <p class="text-xs font-bold text-imperial-950 truncate mt-0.5">${item.title}</p>
+              <p class="text-[11px] text-slate-500 truncate">${item.category} &bull; Size: ${item.size} &bull; ${photoCount} media</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button type="button" class="copy-sku-link-btn px-2 py-1.5 rounded-lg text-[11px] font-bold bg-white text-royal-700 border border-purple-200 hover:bg-purple-100 transition" title="Copy Share Link for this SKU">
+              Link
+            </button>
+            <button type="button" class="toggle-sold-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${isSold ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-700 border-purple-200 hover:border-royal-600"}">
+              ${isSold ? "Mark Available" : "Mark Sold"}
+            </button>
+            <button type="button" class="edit-item-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold purple-gradient text-white hover:brightness-105 transition">
+              Edit
+            </button>
+            <button type="button" class="delete-item-btn px-2 py-1.5 rounded-lg text-[11px] font-bold bg-red-50 text-red-600 hover:bg-red-100 transition" title="Delete Listing">
+              &times;
+            </button>
+          </div>
+        `;
+
+        // Copy direct SKU link
+        row.querySelector(".copy-sku-link-btn").addEventListener("click", () => {
+          copyTextSafely(getShareableUrl(item.sku));
+          showToast(`Shareable link copied for ${item.sku}!`, "success");
+        });
+
+        // Quick Toggle Available / Sold
+        row.querySelector(".toggle-sold-btn").addEventListener("click", () => {
+          item.status = item.status === "sold" ? "available" : "sold";
+          saveCatalogToStorage();
+          renderAdminInventoryList();
+          renderCustomerStorefront();
+          showToast(`Marked ${item.sku} as ${item.status.toUpperCase()}`, "info");
+        });
+
+        // Load Item into Form for Editing
+        row.querySelector(".edit-item-btn").addEventListener("click", () => {
+          loadItemIntoEditor(item);
+        });
+
+        // Two-click Safe Delete (No window.confirm())
+        const delBtn = row.querySelector(".delete-item-btn");
+        let armed = false;
+        delBtn.addEventListener("click", () => {
+          if (!armed) {
+            armed = true;
+            delBtn.textContent = "Confirm?";
+            delBtn.className = "delete-item-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-red-600 text-white transition";
+            setTimeout(() => {
+              armed = false;
+              if (delBtn.isConnected) {
+                delBtn.textContent = "×";
+                delBtn.className = "delete-item-btn px-2 py-1.5 rounded-lg text-[11px] font-bold bg-red-50 text-red-600 hover:bg-red-100 transition";
+              }
+            }, 3000);
+          } else {
+            catalogItems = catalogItems.filter((x) => x.id !== item.id);
+            saveCatalogToStorage();
+            renderAdminInventoryList();
+            renderCustomerStorefront();
+            showToast(`Deleted ${item.sku} from store.`, "info");
+          }
+        });
+
+        list.appendChild(row);
+      });
+    }
+
+    function loadItemIntoEditor(item) {
+      document.getElementById("editingItemId").value = item.id;
+      document.getElementById("formModeBadge").textContent = `Editing SKU: ${item.sku}`;
+      document.getElementById("formHeading").textContent = `Edit: ${item.title}`;
+      document.getElementById("publishListingBtn").textContent = "Save Changes to Listing";
+      document.getElementById("cancelEditBtn").classList.remove("hidden");
+
+      document.getElementById("itemSkuInput").value = item.sku;
+      document.getElementById("itemTitleInput").value = item.title;
+      document.getElementById("itemCategorySelect").value = item.category;
+      document.getElementById("itemConditionSelect").value = item.condition;
+      document.getElementById("itemSizeInput").value = item.size;
+      document.getElementById("itemPriceInput").value = item.price;
+      document.getElementById("itemStatusSelect").value = item.status;
+      document.getElementById("itemTagDetailsInput").value = item.tagDetails || "";
+      document.getElementById("itemDescInput").value = item.description || "";
+
+      appState.draftPhotos = [...(item.photos || [])];
+      appState.draftWornImg = item.wornImg || null;
+      appState.draftTagImg = item.tagImg || null;
+
+      updateStudioPreviewBoxes();
+      document.getElementById("listingForm").scrollIntoView({ behavior: "smooth" });
+      showToast(`Loaded ${item.sku} into editor.`, "info");
+    }
+
+    function resetEditorForm() {
+      document.getElementById("listingForm").reset();
+      document.getElementById("editingItemId").value = "";
+      document.getElementById("formModeBadge").textContent = "New Listing";
+      document.getElementById("formHeading").textContent = "Add Thrift Item to 1888 Wears";
+      document.getElementById("publishListingBtn").textContent = "Publish Wear to 1888 Wears Shop";
+      document.getElementById("cancelEditBtn").classList.add("hidden");
+
+      const defaultCat = document.getElementById("itemCategorySelect").value;
+      document.getElementById("itemSkuInput").value = generateUniqueSku(defaultCat);
+
+      appState.draftPhotos = [];
+      appState.draftTagImg = null;
+      appState.draftWornImg = null;
+      updateStudioPreviewBoxes();
+    }
+
+    function updateStudioPreviewBoxes() {
+      // Main Item Photos & Videos + Multi-Angle Thumbnail Strip
+      const itemPrev = document.getElementById("itemPhotoPreview");
+      const itemVidPrev = document.getElementById("itemVideoPreview");
+      const itemBox = document.getElementById("itemPhotoPreviewBox");
+      const itemEmpty = document.getElementById("itemPhotoEmpty");
+      const stageOrig = document.getElementById("stageOriginalImg");
+      const stageOrigVid = document.getElementById("stageOriginalVideo");
+      const stageOrigEmpty = document.getElementById("stageOriginalEmpty");
+      const countBadge = document.getElementById("itemPhotoCountBadge");
+      const thumbStrip = document.getElementById("draftAngleThumbnails");
+
+      countBadge.textContent = `${appState.draftPhotos.length} ${appState.draftPhotos.length === 1 ? "media" : "media"}`;
+
+      if (appState.draftPhotos.length > 0) {
+        const firstMedia = appState.draftPhotos[0];
+        const firstIsVideo = isVideoMediaSrc(firstMedia);
+        itemBox.classList.remove("hidden");
+        itemEmpty.classList.add("hidden");
+        stageOrigEmpty.classList.add("hidden");
+
+        if (firstIsVideo) {
+          itemPrev.classList.add("hidden");
+          itemVidPrev.src = firstMedia;
+          itemVidPrev.classList.remove("hidden");
+          stageOrig.classList.add("hidden");
+          stageOrigVid.src = firstMedia;
+          stageOrigVid.classList.remove("hidden");
+        } else {
+          itemVidPrev.pause();
+          itemVidPrev.classList.add("hidden");
+          itemPrev.src = firstMedia;
+          itemPrev.classList.remove("hidden");
+          stageOrigVid.pause();
+          stageOrigVid.classList.add("hidden");
+          stageOrig.src = firstMedia;
+          stageOrig.classList.remove("hidden");
+        }
+
+        thumbStrip.classList.remove("hidden");
+        thumbStrip.innerHTML = "";
+        appState.draftPhotos.forEach((src, idx) => {
+          const isVid = isVideoMediaSrc(src);
+          const wrap = document.createElement("div");
+          wrap.className = "relative shrink-0 w-12 h-14 rounded-lg border border-purple-200 bg-white overflow-hidden group";
+          wrap.innerHTML = isVid
+            ? `<div class="w-full h-full bg-imperial-950 text-white flex flex-col items-center justify-center text-[10px] font-bold"><span>&#9654;</span><span>VID</span></div>
+               <button type="button" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow" title="Remove video">&times;</button>`
+            : `<img src="${src}" alt="Angle ${idx + 1}" class="w-full h-full object-cover" />
+               <button type="button" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow" title="Remove photo">&times;</button>`;
+          wrap.querySelector("button").addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            appState.draftPhotos.splice(idx, 1);
+            updateStudioPreviewBoxes();
+          });
+          thumbStrip.appendChild(wrap);
+        });
+      } else {
+        itemVidPrev.pause();
+        itemVidPrev.classList.add("hidden");
+        stageOrigVid.pause();
+        stageOrigVid.classList.add("hidden");
+        itemBox.classList.add("hidden");
+        itemEmpty.classList.remove("hidden");
+        stageOrig.classList.add("hidden");
+        stageOrigEmpty.classList.remove("hidden");
+        thumbStrip.classList.add("hidden");
+        thumbStrip.innerHTML = "";
+      }
+
+      // Tag Photo
+      const tagPrev = document.getElementById("tagPhotoPreview");
+      const tagBox = document.getElementById("tagPhotoPreviewBox");
+      const tagEmpty = document.getElementById("tagPhotoEmpty");
+      if (appState.draftTagImg) {
+        tagPrev.src = appState.draftTagImg;
+        tagBox.classList.remove("hidden");
+        tagEmpty.classList.add("hidden");
+      } else {
+        tagBox.classList.add("hidden");
+        tagEmpty.classList.remove("hidden");
+      }
+
+      // Worn Photo
+      const stageWorn = document.getElementById("stageWornImg");
+      const stageWornEmpty = document.getElementById("stageWornEmpty");
+      const badge = document.getElementById("wornStatusBadge");
+      if (appState.draftWornImg) {
+        stageWorn.src = appState.draftWornImg;
+        stageWorn.classList.remove("hidden");
+        stageWornEmpty.classList.add("hidden");
+        badge.textContent = "Worn Photo Ready";
+        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800";
+      } else {
+        stageWorn.classList.add("hidden");
+        stageWornEmpty.classList.remove("hidden");
+        badge.textContent = appState.draftPhotos.length > 0 ? "Ready to Generate" : "Awaiting Photo";
+        badge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-100 text-royal-700";
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function switchPortalMode(mode) {
+      appState.activeView = mode;
+      const custBtn = document.getElementById("modeCustomerBtn");
+      const ownBtn = document.getElementById("modeOwnerBtn");
+      const custView = document.getElementById("customerStoreView");
+      const ownView = document.getElementById("ownerStudioView");
+
+      if (mode === "customer") {
+        custBtn.className = "px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 purple-gradient text-white shadow-sm";
+        ownBtn.className = "px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-imperial-950 hover:text-royal-700";
+        custView.classList.remove("hidden");
+        ownView.classList.add("hidden");
+        renderCustomerStorefront();
+      } else {
+        ownBtn.className = "px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 purple-gradient text-white shadow-sm";
+        custBtn.className = "px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-imperial-950 hover:text-royal-700";
+        ownView.classList.remove("hidden");
+        custView.classList.add("hidden");
+        renderAdminInventoryList();
+      }
+    }
+
+    document.getElementById("modeCustomerBtn").addEventListener("click", () => switchPortalMode("customer"));
+    document.getElementById("modeOwnerBtn").addEventListener("click", () => switchPortalMode("owner"));
+
+    // Shareable Store Link Buttons
+    document.getElementById("headerShareStoreBtn").addEventListener("click", () => {
+      const shareUrl = getShareableUrl();
+      copyTextSafely(shareUrl);
+      showToast("1888 Wears Store Link copied! Paste it on WhatsApp, Instagram, or TikTok.", "success");
+    });
+
+    document.getElementById("studioShareWhatsappBtn").addEventListener("click", () => {
+      const shareUrl = getShareableUrl();
+      const promoMsg = `✨ *1888 Wears — Get the imperial look!* ✨\nBrowse our latest Grade-A thrift shoes, sneakers, parking shirts, chinos, jeans & belts — and see how they look when worn!\n\n🛍️ Open Storefront: ${shareUrl}\n📍 Abeokuta & Lagos | Nationwide Delivery`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(promoMsg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Auto-update SKU when Category changes on new items
+    document.getElementById("itemCategorySelect").addEventListener("change", (e) => {
+      const editingId = document.getElementById("editingItemId").value;
+      if (!editingId) {
+        document.getElementById("itemSkuInput").value = generateUniqueSku(e.target.value);
+      }
+      const sizeInput = document.getElementById("itemSizeInput");
+      if (sizeInput.value.trim()) {
+        sizeInput.value = enrichSizeWithUSAndUK(sizeInput.value, e.target.value);
+      }
+    });
+
+    // Quick Size Chart Preset & Auto-Pairing US/UK sizes on blur
+    document.getElementById("quickSizePresetSelect").addEventListener("change", (e) => {
+      if (e.target.value) {
+        document.getElementById("itemSizeInput").value = e.target.value;
+        document.getElementById("sizeConversionHint").textContent = `Paired Size: ${e.target.value}`;
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("itemSizeInput").addEventListener("blur", (e) => {
+      const cat = document.getElementById("itemCategorySelect").value;
+      const enriched = enrichSizeWithUSAndUK(e.target.value, cat);
+      if (enriched) {
+        e.target.value = enriched;
+        document.getElementById("sizeConversionHint").textContent = `Formatted with US & UK: ${enriched}`;
+      }
+    });
+
+    document.getElementById("regenerateSkuBtn")?.addEventListener("click", () => {
+      const cat = document.getElementById("itemCategorySelect").value;
+      const editingId = document.getElementById("editingItemId").value;
+      document.getElementById("itemSkuInput").value = generateUniqueSku(cat, editingId);
+      showToast("Generated a fresh unique SKU.", "info");
+    });
+
+    document.getElementById("storeSearchInput")?.addEventListener("input", (e) => {
+      appState.searchQuery = e.target.value || "";
+      renderCustomerStorefront();
+    });
+
+    document.querySelectorAll(".status-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.selectedStatus = btn.dataset.status || "all";
+        document.querySelectorAll(".status-filter-btn").forEach((b) => {
+          b.className =
+            b === btn
+              ? "status-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-royal-700 shadow-xs"
+              : "status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-imperial-950 hover:text-royal-700";
+        });
+        renderCustomerStorefront();
+      });
+    });
+
+    document.getElementById("clearStoreFiltersBtn")?.addEventListener("click", () => {
+      appState.selectedCategory = "All";
+      appState.selectedStatus = "all";
+      appState.searchQuery = "";
+      document.getElementById("storeSearchInput").value = "";
+      renderCategoryPills();
+      renderCustomerStorefront();
+    });
+
+    document.getElementById("saveStoreSettingsBtn")?.addEventListener("click", () => {
+      const waRaw = document.getElementById("ownerWhatsappInput").value.trim();
+      const locRaw = document.getElementById("ownerLocationInput").value.trim();
+      storeSettings.whatsappNumber = normalizeNigerianPhone(waRaw);
+      if (locRaw) storeSettings.deliveryNote = locRaw;
+      saveSettingsToStorage();
+      renderCustomerStorefront();
+      showToast("Store WhatsApp & delivery settings saved!", "success");
+    });
+
+    document.getElementById("ownerLogoUploadInput")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        storeSettings.customLogo = await compressImageFile(file, 420, 0.9);
+        saveSettingsToStorage();
+        applyBrandLogoEverywhere();
+        showToast("Custom store logo updated!", "success");
+      } catch (err) {
+        showToast(err?.message || "Could not load logo image.", "error");
+      }
+    });
+
+    document.getElementById("resetDefaultLogoBtn")?.addEventListener("click", () => {
+      storeSettings.customLogo = "";
+      saveSettingsToStorage();
+      applyBrandLogoEverywhere();
+      showToast("Restored official 1888 Wears crown logo!", "info");
+    });
+
+    // Multi-Photo & Video File Upload Zones (with Auto Background Removal & Studio Enhancement)
+    document.getElementById("itemDropZone").addEventListener("click", () => document.getElementById("itemPhotoInput").click());
+    document.getElementById("itemPhotoInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (files.length === 0) return;
+
+      const shouldEnhance = document.getElementById("autoEnhanceBgToggle")?.checked;
+      const indicator = document.getElementById("enhancingStatusIndicator");
+      if (indicator) indicator.classList.remove("hidden");
+
+      try {
+        let addedPhotos = 0;
+        let addedVideos = 0;
+        for (const file of files) {
+          const isVideo =
+            String(file.type || "").toLowerCase().startsWith("video/") ||
+            /\.(mp4|mov|webm|ogg|m4v)$/i.test(String(file.name || ""));
+
+          if (isVideo) {
+            const videoUrl = await readVideoFileAsMediaUrl(file);
+            appState.draftPhotos.push(videoUrl);
+            addedVideos++;
+          } else {
+            const compressed = await compressImageFile(file, 840, 0.85);
+            const finalPhoto = shouldEnhance
+              ? await enhanceAndRemoveBackground(compressed)
+              : compressed;
+            appState.draftPhotos.push(finalPhoto);
+            addedPhotos++;
+          }
+        }
+        updateStudioPreviewBoxes();
+        if (addedPhotos > 0 || addedVideos > 0) {
+          const summary = [
+            addedPhotos > 0 ? `${addedPhotos} enhanced photo${addedPhotos > 1 ? "s" : ""} (BG removed)` : "",
+            addedVideos > 0 ? `${addedVideos} video${addedVideos > 1 ? "s" : ""}` : ""
+          ].filter(Boolean).join(" & ");
+          showToast(`Added ${summary} under SKU ${document.getElementById("itemSkuInput").value}!`, "success");
+        }
+      } catch (err) {
+        showToast(err?.message || "Could not process one or more files.", "error");
+      } finally {
+        if (indicator) indicator.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("tagDropZone").addEventListener("click", () => document.getElementById("tagPhotoInput").click());
+    document.getElementById("tagPhotoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        appState.draftTagImg = await compressImageFile(file, 840, 0.84);
+        updateStudioPreviewBoxes();
+        showToast("Tag photo uploaded! Click 'Auto-Read Tag & Details'.", "success");
+      } catch (err) {
+        showToast(err?.message || "Could not process tag photo.", "error");
+      }
+    });
+
+    // AI Studio Triggers
+    document.getElementById("aiReadTagBtn").addEventListener("click", autoReadTagAndItem);
+    document.getElementById("aiGenerateWornBtn").addEventListener("click", generateWornLookPhoto);
+    document.getElementById("cancelEditBtn").addEventListener("click", resetEditorForm);
+
+    // Publish / Save Listing Form Submit
+    document.getElementById("listingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (appState.draftPhotos.length === 0) {
+        showToast("Please upload at least one photo of the wear or shoe before publishing.", "warning");
+        return;
+      }
+
+      const editingId = document.getElementById("editingItemId").value;
+      const category = document.getElementById("itemCategorySelect").value;
+      let sku = document.getElementById("itemSkuInput").value.trim().toUpperCase();
+      if (!sku) {
+        sku = generateUniqueSku(category, editingId);
+      }
+
+      // Ensure SKU uniqueness across other items
+      const duplicate = catalogItems.some((i) => i.id !== editingId && i.sku.toUpperCase() === sku);
+      if (duplicate) {
+        sku = generateUniqueSku(category, editingId);
+        document.getElementById("itemSkuInput").value = sku;
+        showToast(`Adjusted duplicate SKU to unique ${sku}`, "info");
+      }
+
+      const title = document.getElementById("itemTitleInput").value.trim();
+      const condition = document.getElementById("itemConditionSelect").value;
+      const size = enrichSizeWithUSAndUK(document.getElementById("itemSizeInput").value.trim(), category);
+      const price = Number(document.getElementById("itemPriceInput").value) || 0;
+      const status = document.getElementById("itemStatusSelect").value;
+      const tagDetails = document.getElementById("itemTagDetailsInput").value.trim();
+      const description = document.getElementById("itemDescInput").value.trim();
+
+      if (editingId) {
+        const idx = catalogItems.findIndex((i) => i.id === editingId);
+        if (idx !== -1) {
+          catalogItems[idx] = {
+            ...catalogItems[idx],
+            sku,
+            title,
+            category,
+            condition,
+            size,
+            price,
+            status,
+            tagDetails,
+            description,
+            photos: [...appState.draftPhotos],
+            tagImg: appState.draftTagImg,
+            wornImg: appState.draftWornImg
+          };
+        }
+        showToast(`Updated ${sku} ("${title}") on 1888 Wears!`, "success");
+      } else {
+        const newItem = {
+          id: "item-1888-" + Date.now(),
+          sku,
+          title,
+          category,
+          condition,
+          size,
+          price,
+          status,
+          tagDetails,
+          description,
+          photos: [...appState.draftPhotos],
+          tagImg: appState.draftTagImg,
+          wornImg: appState.draftWornImg,
+          createdAt: Date.now()
+        };
+        catalogItems.unshift(newItem);
+        showToast(`Published ${sku} ("${title}") with ${newItem.photos.length} angle photo(s)!`, "success");
+      }
+
+      saveCatalogToStorage();
+      resetEditorForm();
+      renderAdminInventoryList();
+      renderCustomerStorefront();
+    });
+
+    // Export / Restore JSON Backup
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const backup = {
+        brand: "1888 Wears",
+        exportedAt: new Date().toISOString(),
+        settings: storeSettings,
+        items: catalogItems
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `1888-wears-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Stock backup file downloaded!", "success");
+    });
+
+    document.getElementById("importBackupInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.items)) {
+            catalogItems = parsed.items.map(normalizeItemRecord);
+            if (parsed.settings) {
+              storeSettings = { ...storeSettings, ...parsed.settings };
+              document.getElementById("ownerWhatsappInput").value = storeSettings.whatsappNumber;
+              document.getElementById("ownerLocationInput").value = storeSettings.deliveryNote;
+              saveSettingsToStorage();
+            }
+            saveCatalogToStorage();
+            resetEditorForm();
+            renderAdminInventoryList();
+            renderCustomerStorefront();
+            showToast(`Restored ${catalogItems.length} SKUs from backup!`, "success");
+          } else {
+            showToast("Invalid backup file format.", "error");
+          }
+        } catch (err) {
+          showToast("Could not read backup file.", "error");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Deep-link SKU opener (supports ?sku=1888-SNK-001 or #sku=1888-SNK-001)
+    function checkIncomingSkuDeepLink() {
+      try {
+        let targetSku = "";
+        const searchStr = window.location.search || "";
+        if (searchStr) {
+          const urlParams = new URLSearchParams(searchStr);
+          targetSku = urlParams.get("sku") || "";
+        }
+        const hashStr = window.location.hash || "";
+        if (!targetSku && hashStr.includes("sku=")) {
+          const hashParams = new URLSearchParams(hashStr.replace(/^#/, ""));
+          targetSku = hashParams.get("sku") || "";
+        }
+        if (targetSku) {
+          const match = catalogItems.find((i) => i.sku.toLowerCase() === targetSku.trim().toLowerCase());
+          if (match) {
+            switchPortalMode("customer");
+            openProductModal(match);
+          }
+        }
+      } catch (e) {
+        // Ignore URL parsing restrictions in sandboxed preview frames
+      }
+    }
+
+    // Boot Application
+    function boot1888WearsPortal() {
+      try {
+        loadSavedData();
+        applyBrandLogoEverywhere();
+        const waInput = document.getElementById("ownerWhatsappInput");
+        if (waInput) {
+          waInput.value =
+            storeSettings.whatsappNumber === "2347081463274" ? "0708 146 3274" : storeSettings.whatsappNumber;
+        }
+        const locInput = document.getElementById("ownerLocationInput");
+        if (locInput) {
+          locInput.value = storeSettings.deliveryNote;
+        }
+        const skuInput = document.getElementById("itemSkuInput");
+        const catSelect = document.getElementById("itemCategorySelect");
+        if (skuInput && catSelect && !skuInput.value) {
+          skuInput.value = generateUniqueSku(catSelect.value);
+        }
+        renderCategoryPills();
+        renderCustomerStorefront();
+        renderAdminInventoryList();
+        checkIncomingSkuDeepLink();
+      } catch (err) {
+        showToast(err?.message || "Error starting 1888 Wears portal.", "error");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", boot1888WearsPortal);
+    } else {
+      boot1888WearsPortal();
+    }
+  </script>
+</body>
+</html>
